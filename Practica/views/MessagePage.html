@@ -42,37 +42,9 @@
                         <div class="card-header"><h3 class="text-center font-weight-light my-4">{{submitText}}</h3></div>
                         <div class="card-body text-center">
                             <p style="white-space: pre-line">{{message}}</p>
-                            {{#succed}}
-                                <a href="/getconsole/{{id}}" class="btn btn-primary">Ver consola</a>
-                            {{/succed}}
-                            {{#erroredit}}
-                                <a href="/console/{{id}}/edit" class="btn btn-primary">Volver a editar</a>
-                            {{/erroredit}}
-                            {{#errorcreate}}
-                                <a href="/console/new" class="btn btn-primary">Volver a crear</a>
-                            {{/errorcreate}}
-
-                           {{#errorgamecreate}}
-    <a href="/console/{{id}}/game/new?data={{savedGameData}}" class="btn btn-primary">
-        Volver a crear videojuego
-    </a>
-{{/errorgamecreate}}
-                            {{#errorgameedit}}
-                           <a href="/console/{{id}}/game/{{gameId}}/edit" class="btn btn-primary">Volver a editar videojuego</a>
-                            {{/errorgameedit}}
-                            {{#errorgameedit}}
-     <a href="/console/{{id}}/game/{{gameId}}/edit" class="btn btn-primary">
-        Volver a editar videojuego
-    </a>
-{{/errorgameedit}}
-
-{{#gameDeleted}}
-    <a href="{{consoleUrl}}" class="btn btn-primary">
-        Volver a consola
-    </a>
-{{/gameDeleted}}
-
-
+                            {{#ref}}
+                                <a href="{{ref}}" class="btn btn-primary">{{button}}</a>
+                            {{/ref}}
 
 
 
