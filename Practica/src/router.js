@@ -152,15 +152,10 @@ router.get("/", async (req, res) => {
   });
 });
 
-router.get("/getconsole/:id", async (req, res) => {
-  res.render("PS5/PS5", {
-    console: await Consoles.getConsole(req.params.id),
-    games: await Games.getGames(req.params.id),
-  });
-});
+
 
 router.get("/console/new", (req, res) => {
-  res.render("consoleForm", {
+  res.render("consoleForm/consoleForm", {
     action: "/console/new",
     submitText: "Añadir consola",
     cancelUrl: "/",
@@ -171,7 +166,7 @@ router.get("/console/new", (req, res) => {
 router.get("/console/:id/edit", async (req, res) => {
   const console = await Consoles.getConsole(req.params.id);
 
-  res.render("consoleForm", {
+  res.render("consoleForm/consoleForm", {
     console: console,
     action: `/console/${console._id}/edit`,
     submitText: "Guardar cambios",
@@ -204,7 +199,7 @@ router.post("/console/:id/edit", upload.fields([{ name: "imagepreview", maxCount
 
     await Consoles.updateConsole(req.params.id, data);
 
-    res.render('MessagePage', { message: "Consola actualizada correctamente", succed: true, id: req.params.id });
+    res.render('MessagePage', { message: "Consola actualizada correctamente", button: "Ver consola", ref: "/getconsole/" + req.params.id });
 
   } else {
     let message = "";
@@ -222,7 +217,7 @@ router.post("/console/:id/edit", upload.fields([{ name: "imagepreview", maxCount
     }
 
     await removeUploadedFiles(req.files);
-    res.render("MessagePage", { message, erroredit: true, id: req.params.id });
+    res.render("MessagePage", { message, button: "Volver a editar", ref: "/console/" +  req.params.id + "/edit"});
   }
 });
 
@@ -248,7 +243,7 @@ router.post("/console/new", upload.fields([{ name: 'imagepreview', maxCount: 1 }
 
     const id = await Consoles.addConsole(console);
 
-    res.render('MessagePage', { message: "Consola añadida correctamente", succed: true, id: id });
+    res.render('MessagePage', { message: "Consola añadida correctamente", button:"Ver consola", ref: "/getconsole/" + id });
 
   } else {
 
@@ -267,9 +262,34 @@ router.post("/console/new", upload.fields([{ name: 'imagepreview', maxCount: 1 }
     }
 
     await removeUploadedFiles(req.files);
-    res.render('MessagePage', { message, errorcreate: true });
+    res.render('MessagePage', { message, button: "Volver a crear consola", ref: "/console/new" });
   }
 });
+
+router.get('/delete_console/:id', async (req, res) => {
+  await Consoles.deleteConsole(req.params.id);
+  await Games.deleteAllGames(req.params.id);
+  res.render('MessagePage', { message: "Consola eliminada correctamente"});
+});
+
+
+
+
+
+router.get("/getconsole/:id", async (req, res) => {
+  res.render("consolePage/consolePage", {
+    console: await Consoles.getConsole(req.params.id),
+    games: await Games.getGames(req.params.id),
+    action: `/console/${req.params.id}/game/new`,
+    cancelUrl: `/getconsole/${req.params.id}`,
+    submitText: "Añadir videojuego",
+    pegiOptions: VALID_PEGI.map(p => ({
+        value: p,
+        selected: false
+    }))
+  });
+});
+
 router.get("/console/:id/game/new", (req, res) => {
     res.render("gameForm", {
         action: `/console/${req.params.id}/game/new`,
@@ -297,18 +317,13 @@ router.post("/console/:id/game/new", upload.single("image"), async (req, res) =>
         await unlink(req.file.path).catch(() => {});
     }
 
-    res.render("MessagePage", {
-        message: errors.join("\n"),
-        errorgamecreate: true,
-        id: req.params.id,
-        savedGameData: encodeURIComponent(JSON.stringify(req.body))
-    });
-
+    await removeUploadedFiles(req.files);
+    res.render("MessagePage", {message: errors.join("\n"), button: "Volver a crear juego", ref: "/getconsole/" + req.params.id});
     return;
 }
 
   await Games.addGame(req.params.id, game);
-  res.render("MessagePage", { message: "Videojuego añadido correctamente", succed: true, id: req.params.id });
+  res.render("MessagePage", { message: "Videojuego añadido correctamente", button: "Ver videojuego", ref: "/getconsole/" + req.params.id });
 });
 
 router.get("/console/:id/game/:gameId/edit", async (req, res) => {
@@ -328,12 +343,6 @@ router.get("/console/:id/game/:gameId/edit", async (req, res) => {
   });
 });
 
-router.get('/delete_console/:id', async (req, res) => {
-  await Consoles.deleteConsole(req.params.id);
-  await Games.deleteAllGames(req.params.id);
-  res.render('MessagePage', { message: "Consola eliminada correctamente", deleted: true });
-});
-
 router.post("/console/:id/game/:gameId/edit", upload.single("image"), async (req, res) => {
   const game = gameFromBody(req.body, req.file);
   const errors = validateGame(game);
@@ -346,12 +355,8 @@ router.post("/console/:id/game/:gameId/edit", upload.single("image"), async (req
     if (req.file) {
       await unlink(req.file.path).catch(() => {});
     }
-   res.render("MessagePage", {
-        message: errors.join("\n"),
-        errorgameedit: true,
-        id: req.params.id,
-        gameId: req.params.gameId
-    });
+    await removeUploadedFiles(req.files);
+   res.render("MessagePage", {message: errors.join("\n"), button: "Volver a editar", ref: "/console/" + req.params.id + "/game/" + req.params.gameId + "/edit"});
     return;
   }
 
@@ -360,15 +365,11 @@ router.post("/console/:id/game/:gameId/edit", upload.single("image"), async (req
   }
 
   await Games.updateGame(req.params.gameId, game);
-  res.render("MessagePage", { message: "Videojuego actualizado correctamente", succed: true, id: req.params.id });
+  res.render("MessagePage", { message: "Videojuego actualizado correctamente", button: "Ver videojuego", ref: "/getconsole/" + req.params.id });
 });
 
 router.get("/console/:id/game/:gameId/delete", async (req, res) => {
     await Games.deleteGame(req.params.gameId);
 
-    res.render("MessagePage", {
-        message: "Videojuego eliminado correctamente",
-        gameDeleted: true,
-        consoleUrl: `/getconsole/${req.params.id}`
-    });
+    res.render("MessagePage", {message: "Videojuego eliminado correctamente", button:"Volver a consola", ref: "/getconsole/" + req.params.id});
 });
