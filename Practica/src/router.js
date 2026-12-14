@@ -3,6 +3,8 @@ import multer from "multer";
 import * as Games from "./adminconsole.js";
 import * as Consoles from "./database.js";
 import { unlink } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import Mustache from "mustache";
 
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png"];
@@ -149,8 +151,38 @@ router.get("/", async (req, res) => {
     previousUrl: buildHomeUrl(page - 1, search, category),
     hasNext: page < totalPages,
     nextUrl: buildHomeUrl(page + 1, search, category),
+    page: page,
+    category: category,
   });
 });
+
+router.get("/more", async (req, res) => {
+    const from = Number(req.query.from);
+    const search = readText(req.query.search);
+    const category = readText(req.query.category);
+
+    const page = Math.floor(from / PAGE_SIZE) + 1;
+
+    const consoles = await Consoles.getConsolesPage(
+        page,
+        PAGE_SIZE,
+        search,
+        category
+    );
+
+    const template = await readFile(
+        new URL("../views/partials/console-cards.html", import.meta.url),
+        "utf8"
+    );
+    
+    const html = Mustache.render(template, {
+        Consoles: consoles
+    });
+
+    res.type("html").send(html);
+});
+
+
 
 
 
