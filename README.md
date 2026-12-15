@@ -72,7 +72,13 @@ The application will allow users to **search and explore video games according t
 Once a console is selected, users will be able to **view the video games that belong to that category** and access detailed information about each game, such as its **name, price, description, release date, PEGI rating, game type, developer, platform and image**.
 
 The main objective of **Game4Life** is to provide a **simple and intuitive platform** where users can **discover, browse and purchase video games based on their preferred console or characteristics**.
+---
+Practice 1
+![Página principal](./screenshots/principal.png)
 
+![Página de consola](./screenshots/nuevaconsola.png)
+
+![Página de videojuego](./screenshots/videojuego.png)
 ---
 ## **Principales commits y parte de trabajo**
 
