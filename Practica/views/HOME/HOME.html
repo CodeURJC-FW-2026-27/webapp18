@@ -33,6 +33,7 @@
               <div id="consoles-grid"
      data-page="{{page}}"
      data-search="{{search}}"
+     data-total="{{total}}"
      data-category="{{category}}"
      class="row gx-4 gx-lg-5 row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center">
                     {{#Consoles}}
@@ -69,11 +70,10 @@
 {{/hasResults}}
 
 <!-- Spinner de carga -->
-<div id="loading" style="display: none;">
-    <div class="spinner"></div>
-    <p class="text-center">Cargando más consolas...</p>
-</div>
-            </div>
+       <div id="loading" style="display: none;">
+          <div class="spinner"></div>
+            <p class="text-center">Cargando más consolas...</p>
+          </div>
         </section>
         <div class="py-5">
             <div class="container">
@@ -89,63 +89,6 @@
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-    <script>
-    const grid = document.getElementById("consoles-grid");
-    const loading = document.getElementById("loading");
-
-    const limit = 6;
-    let offset = Number(grid.dataset.page) * limit;
-    let loadingData = false;
-    let hasMore = true;
-
-    async function loadConsoles() {
-
-        if (loadingData || !hasMore) {
-            return;
-        }
-
-        loadingData = true;
-        loading.style.display = "block";
-
-        try {
-            const search = encodeURIComponent(grid.dataset.search);
-            const category = encodeURIComponent(grid.dataset.category);
-
-            const response = await fetch(
-                `/more?from=${offset}&search=${search}&category=${category}`
-            );
-
-            if (!response.ok) {
-                throw new Error("Error al cargar las consolas");
-            }
-
-            const html = await response.text();
-
-            if (html.trim() === "") {
-                hasMore = false;
-            } else {
-                grid.innerHTML += html;
-                offset += limit;
-            }
-
-        } catch (error) {
-            console.log(error);
-        }
-
-        loadingData = false;
-        loading.style.display = "none";
-    }
-
-    window.addEventListener("scroll", () => {
-
-        if (
-            window.innerHeight + window.scrollY >=
-            document.documentElement.scrollHeight - 200
-        ) {
-            loadConsoles();
-        }
-
-    });
-</script>
+    <script src="/js/infinite-scroll.js"></script>
     </body>
 </html>

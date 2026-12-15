@@ -145,6 +145,7 @@ router.get("/", async (req, res) => {
     Consoles: await Consoles.getConsolesPage(page, PAGE_SIZE, search, category),
     hasResults: totalConsoles > 0,
     search: search,
+    total: totalConsoles,
     categories: buildCategories(category),
     allActive: category === "",
     pages: buildPages(page, totalPages, search, category),
@@ -158,11 +159,13 @@ router.get("/", async (req, res) => {
 });
 
 router.get("/more", async (req, res) => {
-  const from = Number(req.query.from);
+  const from = Number(req.query.from) || 0;            // cambio: || 0 por si llega vacío
   const search = readText(req.query.search);
   const category = readText(req.query.category);
 
   const page = Math.floor(from / PAGE_SIZE) + 1;
+
+  const total = await Consoles.countConsoles(search, category);   // NUEVO
 
   const consoles = await Consoles.getConsolesPage(
     page,
@@ -180,6 +183,7 @@ router.get("/more", async (req, res) => {
     Consoles: consoles,
   });
 
+  res.set("X-Has-More", from + PAGE_SIZE < total ? "true" : "false");   // NUEVO
   res.type("html").send(html);
 });
 
