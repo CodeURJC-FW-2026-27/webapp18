@@ -72,6 +72,7 @@ The application will allow users to **search and explore video games according t
 Once a console is selected, users will be able to **view the video games that belong to that category** and access detailed information about each game, such as its **name, price, description, release date, PEGI rating, game type, developer, platform and image**.
 
 The main objective of **Game4Life** is to provide a **simple and intuitive platform** where users can **discover, browse and purchase video games based on their preferred console or characteristics**.
+
 ---
 ## **Practice 1**
 Página de inicio 
@@ -87,6 +88,7 @@ Página de detalle
 <img width="1901" height="906" alt="videojuego" src="https://github.com/user-attachments/assets/db825012-ad42-4619-8289-16bb03f792fc" />
 
 ---
+
 ## **Principales commits y parte de trabajo**
 **Victor Álvarez**
 
@@ -105,6 +107,8 @@ My commits in this part of the proyect are centered in the creation of the form 
 [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1d615d2eae58297504f4ec3a114e7e138e957078)
 [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/b5ee39f7f9e6ef09514666ef99ccf08994071370)
 [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/a327fcddc185661d9ef6ecc193a5835569b541ab)
+
+My main commits are centered in the creation of the details in the detail page and the creation of the header with filter.
 
 **Oriol Mendez**
 
