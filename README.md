@@ -99,13 +99,22 @@ Página de detalle
 My commits in this part of the proyect are centered in the creation of the form for the creation of a new element in the detail page, algo I did some changes in the buttons of the main page and the header.
 
 **Sergio Lopez**
+
 [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/b97a0ad9a032504ac932be7c160e379b5225dc4e)
 [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/4b5ca68f75e9b9dd225335cd192a677a5bf34ed8)
 [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1d615d2eae58297504f4ec3a114e7e138e957078)
 [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/b5ee39f7f9e6ef09514666ef99ccf08994071370)
 [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/a327fcddc185661d9ef6ecc193a5835569b541ab)
 
-My main commits are centered in the creation of the buttons of edit and delete of the main and detail page, also the creation of atributes of the detail page.
+**Oriol Mendez**
+
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/d13e6fce5e849f5d38cff24800b2bf8ae645aaf8)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/3aca6ae65780613b14c641a5ead71b8cc53efe6b)
+[Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/d13e6fce5e849f5d38cff24800b2bf8ae645aaf8)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/4bcf0197160aa5d841b594dd85e13a309998afa6)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/94846d5e938deb868e6d6961c2d835c2bd24098a)
+
+My main commits are centered in the creation of elements with images and details in the main page and the detail page, also the creation of the form for the creation of new consoles.
 
 ---
 ## **Principales commits y parte de trabajo**
