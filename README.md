@@ -1,3 +1,4 @@
+<img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/312b2442-d10d-4c00-8b70-792206ed3a5e" />
 # webapp18
 # Game4Life
 > *A web application for browsing and selling video games.*
@@ -74,7 +75,8 @@ Once a console is selected, users will be able to **view the video games that be
 The main objective of **Game4Life** is to provide a **simple and intuitive platform** where users can **discover, browse and purchase video games based on their preferred console or characteristics**.
 ---
 ## **Practice 1**
-![Página principal](<img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/0d7bdff3-41dc-4828-955d-66f288fa11af" />).
+<img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/14640b67-a887-4168-848b-6d3803d77f17" />
+
 
 
 ![Página de consola](./screenshots/nuevaconsola.png)
