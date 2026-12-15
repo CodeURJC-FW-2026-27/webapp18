@@ -74,7 +74,7 @@ Once a console is selected, users will be able to **view the video games that be
 The main objective of **Game4Life** is to provide a **simple and intuitive platform** where users can **discover, browse and purchase video games based on their preferred console or characteristics**.
 ---
 ## **Practice 1**
-![Página de inicio] <img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/14640b67-a887-4168-848b-6d3803d77f17" />
+Página de inicio <img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/14640b67-a887-4168-848b-6d3803d77f17" />
 
 
 
