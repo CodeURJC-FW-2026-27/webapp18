@@ -36,32 +36,7 @@
      data-total="{{total}}"
      data-category="{{category}}"
      class="row gx-4 gx-lg-5 row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center">
-                    {{#Consoles}}
-<div class="col mb-5">
-    <div class="card h-100">
-        <div class="d-flex align-items-center justify-content-center"
-             style="height: 240px;">
-            <img class="card-img-top"
-                 src="{{imagepreview}}"
-                 alt="{{name}}"
-                 style="max-height: 220px; width: auto; max-width: 100%; object-fit: contain;">
-        </div>
-
-        <div class="card-body p-4">
-            <div class="text-center">
-                <h5 class="fw-bolder">{{name}}</h5>
-            </div>
-        </div>
-
-        <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-            <div class="text-center">
-                <a class="btn btn-outline-dark mt-auto"
-                   href="/getconsole/{{_id}}">Juegos</a>
-            </div>
-        </div>
-    </div>
-</div>
-{{/Consoles}}
+                    {{>partials/console-cards}}
                  </div>
 
 <!-- Mensaje si no hay consolas -->

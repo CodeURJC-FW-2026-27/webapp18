@@ -136,6 +136,7 @@ function buildPages(page, totalPages, search, category) {
 router.get("/", async (req, res) => {
   const search = readText(req.query.search);
   const category = readText(req.query.category);
+  
 
   const totalConsoles = await Consoles.countConsoles(search, category);
   const totalPages = Math.max(1, Math.ceil(totalConsoles / PAGE_SIZE));
