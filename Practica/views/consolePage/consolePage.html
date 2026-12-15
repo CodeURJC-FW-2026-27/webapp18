@@ -84,7 +84,7 @@
                             <!-- Product actions-->
                             <div class="card-footer p-0 pb-4 pt-0 border-top-0 bg-transparent">
                                 <div class="text-center">
-                                    <a class="btn btn-outline-dark mt-auto mx-2" href="/console/{{console._id}}/game/{{_id}}/edit">Editar</a>
+                                    <a class="btn btn-outline-dark mt-auto mx-2 edit-game-btn" href="/console/{{console._id}}/game/{{_id}}/edit" data-game-id="{{_id}}">Editar</a>
                                     <a class="btn btn-outline-dark mt-auto mx-2" href="/console/{{console._id}}/game/{{_id}}/delete" >Eliminar</a>
                                 </div>  
                             </div>
@@ -100,8 +100,8 @@
 <section class="py-5">
     <div class="container-fluid px-4 px-lg-5">
         <div class="card shadow rounded-4 p-4 p-md-5">
-            <h2 class="text-center mb-4">{{submitText}}</h2>
-            <form class="form-game" method="post" action="{{action}}" enctype="multipart/form-data">
+            <h2 class="text-center mb-4" id="form-title">{{submitText}}</h2>
+            <form class="form-game" id="game-form" method="post" action="{{action}}" enctype="multipart/form-data" data-console-id="{{console._id}}" data-add-action="{{action}}">
                 <div class="row g-4">
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="name" class="form-label">Nombre</label>
@@ -146,8 +146,8 @@
                         <textarea id="description" name="description" class="form-control rounded-4" rows="3"  placeholder="Descripción del juego" required></textarea>
                     </div>
                     <div class="col-12 d-flex justify-content-center gap-5">
-                        <a class="btn btn-outline-dark" href="{{cancelUrl}}">Cancelar</a>
-                        <button class="btn btn-outline-dark" type="submit">{{submitText}}</button>
+                        <a class="btn btn-outline-dark" id="form-cancel" href="{{cancelUrl}}">Cancelar</a>
+                        <button class="btn btn-outline-dark" id="form-submit" type="submit">{{submitText}}</button>
                     
                 </div>
             </form>
