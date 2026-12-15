@@ -225,7 +225,7 @@ router.post(
     const name = readText(req.body.name);
     const description = readText(req.body.description);
     const validName = await Consoles.validName(name, req.params.id);
-    const firstMayus = /^[\p{Lu}\d]/u.test(name);
+    const firstMayus = /^\p{Lu}/u.test(name);
     const validDescription =
       description.length > 10 && description.length < 800;
 
@@ -288,7 +288,7 @@ router.post(
     const name = readText(req.body.name);
     const description = readText(req.body.description);
     const validName = await Consoles.validName(name);
-    const firstMayus = /^[\p{Lu}\d]/u.test(name);
+   const firstMayus = /^\p{Lu}/u.test(name);
     const validDescription =
       description.length > 10 && description.length < 800;
 
@@ -492,4 +492,12 @@ router.get("/console/:id/game/:gameId/delete", async (req, res) => {
     button: "Volver a consola",
     ref: "/getconsole/" + req.params.id,
   });
+});
+
+router.get("/console/check-name", async (req, res) => {
+  const name = readText(req.query.name);
+  const id = req.query.id || undefined;   
+
+  const available = await Consoles.validName(name, id);
+  res.json({ available });
 });

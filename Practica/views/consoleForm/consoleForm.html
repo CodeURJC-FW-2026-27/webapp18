@@ -47,146 +47,110 @@
                     Rellena los siguientes campos de la consola.
                 </p>
 
-                <form method="post" action="{{action}}" enctype="multipart/form-data">
+                <form id="console-form" method="post" action="{{action}}"
+      enctype="multipart/form-data" novalidate
+      data-id="{{console._id}}">
 
-                    <!-- Name -->
-                    <div class="campo">
-                        <label for="nombre" class="form-label">
-                            Nombre de la consola *
-                        </label>
+    <!-- Name -->
+    <div class="campo">
+        <label for="nombre" class="form-label">Nombre de la consola *</label>
+        <input type="text" class="form-control"
+               id="nombre" name="name"
+               value="{{console.name}}"
+               placeholder="Ej. PlayStation 5"
+               required maxlength="100">
+        <div class="invalid-feedback" id="error-name"></div>
+    </div>
 
-                        <input type="text" class="form-control"
-                               id="nombre" name="name"
-                               value="{{console.name}}"
-                               placeholder="Ej. PlayStation 5"
-                               required maxlength="100">
-                    </div>
+    <!-- Brand -->
+    <div class="campo">
+        <label for="marca" class="form-label">Marca *</label>
+        <select class="form-select" id="marca" name="brand" required>
+            <option value="" disabled {{^console}}selected{{/console}}>Selecciona una marca</option>
+            <option value="Sony" {{#isSony}}selected{{/isSony}}>Sony</option>
+            <option value="Xbox" {{#isXbox}}selected{{/isXbox}}>Xbox</option>
+            <option value="Nintendo" {{#isNintendo}}selected{{/isNintendo}}>Nintendo</option>
+            <option value="Otros" {{#isOtros}}selected{{/isOtros}}>Otros</option>
+        </select>
+        <div class="invalid-feedback" id="error-brand"></div>
+    </div>
 
-                    <!-- Brand -->
-                    <div class="campo">
-                        <label for="marca" class="form-label">
-                            Marca *
-                        </label>
+    <!-- Year -->
+    <div class="campo">
+        <label for="anio" class="form-label">Año de creación *</label>
+        <input type="number" class="form-control"
+               id="anio" name="year"
+               value="{{console.year}}"
+               placeholder="Ej. 2020"
+               min="1972" max="2026" step="1" required>
+        <div class="invalid-feedback" id="error-year"></div>
+    </div>
 
-                        <select class="form-select" id="marca"
-                                name="brand" required>
-                            <option value="" disabled {{^console}}selected{{/console}}>Selecciona una marca</option>
-                            <option value="Sony" {{#isSony}}selected{{/isSony}}>Sony</option>
-                            <option value="Xbox" {{#isXbox}}selected{{/isXbox}}>Xbox</option>
-                            <option value="Nintendo" {{#isNintendo}}selected{{/isNintendo}}>Nintendo</option>
-                            <option value="Otros" {{#isOtros}}selected{{/isOtros}}>Otros</option>
-                        </select>
-                    </div>
+    <!-- Image preview -->
+    <div class="campo">
+        <label for="imagenpreview" class="form-label">Imagen {{#isNew}}*{{/isNew}}</label>
+        <input type="file" class="form-control"
+               id="imagenpreview" name="imagepreview"
+               accept=".jpg,.jpeg,.png"
+               {{#isNew}}required{{/isNew}}>
+        <div class="invalid-feedback" id="error-imagepreview"></div>
+        <div class="form-text">Introduce la imagen de la consola.</div>
+    </div>
 
-                    <!-- Year of creation -->
-                     <div class="campo">
-                       <label for="anio" class="form-label">
-                        Año de creación *
-                       </label>
-                         <input type="number"
-                          class="form-control"
-                          id="anio"
-                          name="year"
-                          value="{{console.year}}"
-                          placeholder="Ej. 2020"
-                          min="1972"
-                          max="2026"
-                          step="1"
-                          required>
-                     </div>
+    <!-- Image main -->
+    <div class="campo">
+        <label for="imagenmain" class="form-label">Imagen de fondo {{#isNew}}*{{/isNew}}</label>
+        <input type="file" class="form-control"
+               id="imagenmain" name="imagemain"
+               accept=".jpg,.jpeg,.png"
+               {{#isNew}}required{{/isNew}}>
+        <div class="invalid-feedback" id="error-imagemain"></div>
+        <div class="form-text">Introduce la imagen de fondo de la consola.</div>
+    </div>
 
-                    <!-- Image -->
-                    <div class="campo">
-                        <label for="imagen" class="form-label">
-                           Imagen {{#isNew}}*{{/isNew}}
-                        </label>
+    <!-- Price -->
+    <div class="campo">
+        <label for="precio" class="form-label">Precio (€) *</label>
+        <input type="number" class="form-control"
+               id="precio" name="price"
+               value="{{console.price}}"
+               placeholder="Ej. 499.99"
+               min="0" max="1000000" step="0.01" required>
+        <div class="invalid-feedback" id="error-price"></div>
+    </div>
 
-                        <input type="file" class="form-control"
-                               id="imagen" name="imagepreview"
-                               accept=".jpg,.jpeg,.png"
-                               {{#isNew}}required{{/isNew}}>
+    <!-- Rating -->
+    <div class="campo">
+        <label for="valoracion" class="form-label">Valoración (de 0 a 5) *</label>
+        <input type="number" class="form-control"
+               id="valoracion" name="rate"
+               value="{{console.rate}}"
+               placeholder="Ej. 4.3"
+               min="0" max="5" step="0.1" required>
+        <div class="invalid-feedback" id="error-rate"></div>
+    </div>
 
-                        <div class="form-text">
-                            Introduce la imagen de la consola.
-                        </div>
-                    </div>
+    <!-- Description -->
+    <div class="campo">
+        <label for="descripcion" class="form-label">Descripción *</label>
+        <textarea class="form-control"
+                  id="descripcion" name="description"
+                  rows="4"
+                  placeholder="Describe las características de la consola..."
+                  required maxlength="1000">{{console.description}}</textarea>
+        <div class="invalid-feedback" id="error-description"></div>
+    </div>
 
-                    <div class="campo">
-                        <label for="imagen" class="form-label">
-                           Imagen de fondo {{#isNew}}*{{/isNew}}
-                        </label>
-
-                        <input type="file" class="form-control"
-                               id="imagen" name="imagemain"
-                               accept=".jpg,.jpeg,.png"
-                               {{#isNew}}required{{/isNew}}>
-
-                        <div class="form-text">
-                            Introduce la imagen de fondo de la consola.
-                        </div>
-                    </div>
-
-                    <!-- Price -->
-                    <div class="campo">
-                        <label for="precio" class="form-label">
-                            Precio (€) *
-                        </label>
-
-                        <input type="number" class="form-control"
-                               id="precio" name="price"
-                               value="{{console.price}}"
-                               placeholder="Ej. 499.99"
-                               min="0" max="1000000" step="0.01" required>
-                    </div>
-
-                    <!-- Rating -->
-                    <div class="campo">
-                        <label for="valoracion" class="form-label">
-                            Valoración (de 0 a 5) *
-                        </label>
-                         <input type="number"
-                          class="form-control"
-                          id="valoracion"
-                          name="rate"
-                          value="{{console.rate}}"
-                          placeholder="Ej. 4.3"
-                          max="5"
-                          min="0"
-                          step="0.1"
-                          required>
-                    </div>
-
-                    <!-- Description -->
-                    <div class="campo">
-                        <label for="descripcion" class="form-label">
-                            Descripción *
-                        </label>
-
-                        <textarea class="form-control"
-                                  id="descripcion" name="description"
-                                  rows="4"
-                                  placeholder="Describe las características de la consola..."
-                                  required maxlength="1000">{{console.description}}</textarea>
-                    </div>
-
-                    <!-- Submit / Cancel buttons -->
-                    <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
-
-                        <button type="submit"
-                                class="btn btn-dark flex-fill">
-                            <i class="bi bi-check-circle"></i>
-                            {{submitText}}
-                        </button>
-
-                        <a href="{{cancelUrl}}"
-                           class="btn btn-outline-danger flex-fill">
-                            Cancelar
-                        </a>
-
-                    </div>
-
-                </form>
-
+    <!-- Submit / Cancel buttons -->
+    <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+        <button type="submit" class="btn btn-dark flex-fill">
+            <i class="bi bi-check-circle"></i>
+            {{submitText}}
+        </button>
+        <a href="{{cancelUrl}}" class="btn btn-outline-danger flex-fill">Cancelar</a>
+    </div>
+</form>
+<script src="/js/console-form.js"></script>
             </div>
 
         </div>
