@@ -194,13 +194,17 @@ router.get("/console/new", (req, res) => {
 
 router.get("/console/:id/edit", async (req, res) => {
   const console = await Consoles.getConsole(req.params.id);
+  if (!console) {
+    res.redirect("/");
+    return;
+  }
 
   res.render("consoleForm/consoleForm", {
     console: console,
     action: `/console/${console._id}/edit`,
     submitText: "Guardar cambios",
     cancelUrl: `/getconsole/${console._id}`,
-    isPlayStation: console.brand === "Sony",
+    isSony: console.brand === "Sony",
     isXbox: console.brand === "Xbox",
     isNintendo: console.brand === "Nintendo",
     isOtros: console.brand === "Otros",
