@@ -76,11 +76,10 @@ The main objective of **Game4Life** is to provide a **simple and intuitive platf
 ## **Practice 1**
 Página de inicio <img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/14640b67-a887-4168-848b-6d3803d77f17" />
 
+Página de añadido de elemento <img width="1902" height="906" alt="nuevaconsola" src="https://github.com/user-attachments/assets/7d3ab7ae-f688-4802-8e6a-bda729a4eff1" />
 
+Página de detalle <img width="1901" height="906" alt="videojuego" src="https://github.com/user-attachments/assets/db825012-ad42-4619-8289-16bb03f792fc" />
 
-![Página de consola](./screenshots/nuevaconsola.png)
-
-![Página de videojuego](./screenshots/videojuego.png)
 ---
 ## **Principales commits y parte de trabajo**
 
