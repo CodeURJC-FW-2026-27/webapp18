@@ -61,7 +61,7 @@
             <div class="container px-4 px-lg-5 mt-5">
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     {{#games}}
-                    <div class="col mb-5">
+                    <div class="col mb-5" id="game-{{_id}}">
                         <div class="card h-100">
                             <!-- Product image-->
                             <img class="card-img-top" src="{{image}}" alt={{name}} />
@@ -85,7 +85,7 @@
                             <div class="card-footer p-0 pb-4 pt-0 border-top-0 bg-transparent">
                                 <div class="text-center">
                                     <a class="btn btn-outline-dark mt-auto mx-2 edit-game-btn" href="/console/{{console._id}}/game/{{_id}}/edit" data-game-id="{{_id}}">Editar</a>
-                                    <a class="btn btn-outline-dark mt-auto mx-2" href="/console/{{console._id}}/game/{{_id}}/delete" >Eliminar</a>
+                                    <button  type="button" class="btn btn-outline-dark mt-auto mx-2 delete-game-btn" data-game-id="{{_id}}" >Eliminar</button>
                                 </div>  
                             </div>
                         </div>
