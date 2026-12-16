@@ -164,6 +164,11 @@ function clearErrorOnEdit(input, errorId, eventName) {
     });
 }
 
+function showErrorModal(message) {
+    document.getElementById("error-modal-body").textContent = message;
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("error-modal")).show();
+}
+
 clearErrorOnEdit(brandInput, "error-brand", "change");
 clearErrorOnEdit(yearInput, "error-year", "input");
 clearErrorOnEdit(priceInput, "error-price", "input");
@@ -230,13 +235,16 @@ form.addEventListener("submit", async function (event) {
         saveButton.disabled = false;
         saveButton.innerHTML = saveButtonHtml;
 
-        if (result.valid) {
+        if (result && result.valid) {
             window.location = result.url;
         } else {
-            alert("Error: " + result.message);
+            const errorMessage = result && result.message ? result.message : "Ha ocurrido un error al procesar los datos.";
+            showErrorModal(errorMessage);
         }
     } else {
         const firstError = document.getElementsByClassName("is-invalid")[0];
-        firstError.focus();
+         if (firstError) {
+            firstError.focus();
+         }
     }
 });
