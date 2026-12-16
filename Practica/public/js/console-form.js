@@ -100,25 +100,27 @@ function validateImage(input, errorId) {
     return true;
 }
 
-function previewImage(input, imgElement) {
+function previewImage(input, imgElement,removeBtn) {
     const file = input.files[0];
     if (file) {
         const reader = new FileReader();
         reader.onload = function (e) {
-            const imageUrl = e.target.result;
-            imgElement.src = imageUrl;
+            imgElement.src = e.target.result;
             imgElement.style.display = "block";
+            if (removeBtn) removeBtn.style.display = "inline-block";
         };
         reader.readAsDataURL(file);
     } else {
         imgElement.style.display = "none";
+        if (removeBtn) removeBtn.style.display = "none";
     }}
 
-function removeImage(input, imgElement) {
+function removeImage(input, imgElement, removeBtn,) {
     input.value = "";
     imgElement.src = "";
     imgElement.style.display = "none";
-    isinvalid = false;
+    if (removeBtn) removeBtn.style.display = "none";
+    
 }
 
 
@@ -173,19 +175,26 @@ nameInput.addEventListener("input", validateName);
 
 form.addEventListener("change", function (event) {
     if (event.target === imagePreviewInput) {
-        previewImage(imagePreviewInput, document.getElementById("preview-image"));
+        previewImage(
+        imagePreviewInput,
+        document.getElementById("preview-image"),
+        document.getElementById("remove-preview-image"));
     }
     if (event.target === imageMainInput) {
-        previewImage(imageMainInput, document.getElementById("main-image"));
+        previewImage(
+            imageMainInput,
+            document.getElementById("main-image"),
+            document.getElementById("remove-main-image"));
     }
 });
 
 form.addEventListener("click", function (event) {
     if (event.target.id === "remove-preview-image") {
-        removeImage(imagePreviewInput, document.getElementById("preview-image"));
+        removeImage(
+            imagePreviewInput, document.getElementById("preview-image"),event.target);
     }
     if (event.target.id === "remove-main-image") {
-        removeImage(imageMainInput, document.getElementById("main-image"));
+        removeImage(imageMainInput, document.getElementById("main-image"),event.target);
     }
 });
 
