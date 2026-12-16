@@ -4,6 +4,8 @@ const brandInput = document.getElementById("marca");
 const yearInput = document.getElementById("anio");
 const imagePreviewInput = document.getElementById("imagenpreview");
 const imageMainInput = document.getElementById("imagenmain");
+const imagePreviewImg = document.getElementById("preview-image");
+const imageMainImg = document.getElementById("main-image");
 const priceInput = document.getElementById("precio");
 const rateInput = document.getElementById("valoracion");
 const descriptionInput = document.getElementById("descripcion");
@@ -83,7 +85,6 @@ function validateDescription() {
     clearError(descriptionInput, "error-description");
     return true;
 }
-
 function validateImage(input, errorId) {
     const file = input.files[0];
 
@@ -98,6 +99,28 @@ function validateImage(input, errorId) {
     clearError(input, errorId);
     return true;
 }
+
+function previewImage(input, imgElement) {
+    const file = input.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const imageUrl = e.target.result;
+            imgElement.src = imageUrl;
+            imgElement.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    } else {
+        imgElement.style.display = "none";
+    }}
+
+function removeImage(input, imgElement) {
+    input.value = "";
+    imgElement.src = "";
+    imgElement.style.display = "none";
+    isinvalid = false;
+}
+
 
 function validateImagePreview() {
     return validateImage(imagePreviewInput, "error-imagepreview");
@@ -147,6 +170,25 @@ clearErrorOnEdit(descriptionInput, "error-description", "input");
 clearErrorOnEdit(imagePreviewInput, "error-imagepreview", "change");
 clearErrorOnEdit(imageMainInput, "error-imagemain", "change");
 nameInput.addEventListener("input", validateName);
+
+form.addEventListener("change", function (event) {
+    if (event.target === imagePreviewInput) {
+        previewImage(imagePreviewInput, document.getElementById("preview-image"));
+    }
+    if (event.target === imageMainInput) {
+        previewImage(imageMainInput, document.getElementById("main-image"));
+    }
+});
+
+form.addEventListener("click", function (event) {
+    if (event.target.id === "remove-preview-image") {
+        removeImage(imagePreviewInput, document.getElementById("preview-image"));
+    }
+    if (event.target.id === "remove-main-image") {
+        removeImage(imageMainInput, document.getElementById("main-image"));
+    }
+});
+
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
