@@ -324,7 +324,7 @@ router.post(
       if (!validDescription) {
         message =
           message +
-          "Descripción inválida. Debe tener mas de 10 y menos de 800 caracteres.\n";
+          "Descripción inválida. Debe tener entre 10 y 800 caracteres.\n";
       }
       if (req.invalidImage) {
         message = message + "La imagen debe ser JPG, JPEG o PNG.\n";
