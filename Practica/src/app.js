@@ -9,7 +9,7 @@ const app = express();
 app.use(express.static('./public'));
 
 app.set('view engine', 'html');
-app.engine('html', mustacheExpress('./views/partials', '.html'));
+app.engine('html', mustacheExpress('./views', '.html'));
 app.set('views', './views');
 
 app.use(bodyParser.urlencoded({ extended: true }));
