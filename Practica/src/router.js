@@ -244,11 +244,11 @@ router.post(
 
       await Consoles.updateConsole(req.params.id, data);
 
-      res.render("MessagePage", {
-        message: "Consola actualizada correctamente",
-        button: "Ver consola",
-        ref: "/getconsole/" + req.params.id,
-      });
+      res.json({ 
+        valid: true, 
+        message: "Consola actualizada correctamente", 
+        url: "/getconsole/" + req.params.id });
+
     } else {
       let message = "";
       if (!validName) {
@@ -269,11 +269,9 @@ router.post(
       }
 
       await removeUploadedFiles(req.files);
-      res.render("MessagePage", {
-        message,
-        button: "Volver a editar",
-        ref: "/console/" + req.params.id + "/edit",
-      });
+     res.json({
+       valid: false,
+        message: message });
     }
   },
 );
@@ -288,11 +286,12 @@ router.post(
     const name = readText(req.body.name);
     const description = readText(req.body.description);
     const validName = await Consoles.validName(name);
-   const firstMayus = /^\p{Lu}/u.test(name);
+    const firstMayus = /^\p{Lu}/u.test(name);
     const validDescription =
       description.length > 10 && description.length < 800;
 
     if (validName && validDescription && firstMayus && !req.invalidImage) {
+
       const console = consoleFromBody(req.body);
       const imagePreview =
         req.files && req.files.imagepreview && req.files.imagepreview[0];
@@ -307,11 +306,11 @@ router.post(
 
       const id = await Consoles.addConsole(console);
 
-      res.render("MessagePage", {
-        message: "Consola añadida correctamente",
-        button: "Ver consola",
-        ref: "/getconsole/" + id,
-      });
+     res.json({ 
+      valid: true,
+      message: "Consola añadida correctamente",
+      url: "/getconsole/" + id });
+
     } else {
       let message = "";
       if (!validName) {
@@ -325,18 +324,16 @@ router.post(
       if (!validDescription) {
         message =
           message +
-          "Descripción inválida. Debe tener entre 10 y 800 caracteres.\n";
+          "Descripción inválida. Debe tener mas de 10 y menos de 800 caracteres.\n";
       }
       if (req.invalidImage) {
         message = message + "La imagen debe ser JPG, JPEG o PNG.\n";
       }
 
       await removeUploadedFiles(req.files);
-      res.render("MessagePage", {
-        message,
-        button: "Volver a crear consola",
-        ref: "/console/new",
-      });
+     res.json({ 
+       valid: false,
+       message: message });
     }
   },
 );
