@@ -7,11 +7,11 @@
         <meta name="author" content="" />
         <title>G4L-PS5</title>
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="/style/favicon.ico" />
+        <link rel="icon" type="image/x-icon" href="/Style/favicon.ico" />
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="/style/PS5/styles.css" rel="stylesheet" />
+        <link href="/Style/consolePage/styles.css" rel="stylesheet" />
     </head>
     <body>
         <!-- Navigation-->
@@ -61,7 +61,7 @@
             <div class="container px-4 px-lg-5 mt-5">
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     {{#games}}
-                    <div class="col mb-5">
+                    <div class="col mb-5" id="game-{{_id}}">
                         <div class="card h-100">
                             <!-- Product image-->
                             <img class="card-img-top" src="{{image}}" alt={{name}} />
@@ -84,8 +84,8 @@
                             <!-- Product actions-->
                             <div class="card-footer p-0 pb-4 pt-0 border-top-0 bg-transparent">
                                 <div class="text-center">
-                                    <a class="btn btn-outline-dark mt-auto mx-2" href="/console/{{console._id}}/game/{{_id}}/edit">Editar</a>
-                                    <a class="btn btn-outline-dark mt-auto mx-2" href="/console/{{console._id}}/game/{{_id}}/delete" >Eliminar</a>
+                                    <a class="btn btn-outline-dark mt-auto mx-2 edit-game-btn" href="/console/{{console._id}}/game/{{_id}}/edit" data-game-id="{{_id}}">Editar</a>
+                                    <button  type="button" class="btn btn-outline-dark mt-auto mx-2 delete-game-btn" data-game-id="{{_id}}" >Eliminar</button>
                                 </div>  
                             </div>
                         </div>
@@ -100,8 +100,8 @@
 <section class="py-5">
     <div class="container-fluid px-4 px-lg-5">
         <div class="card shadow rounded-4 p-4 p-md-5">
-            <h2 class="text-center mb-4">Añadir Nuevo Juego</h2>
-            <form class="form-game" method="post" action="/console/{{console._id}}/game/new" enctype="multipart/form-data">
+            <h2 class="text-center mb-4" id="form-title">{{submitText}}</h2>
+            <form class="form-game" id="game-form" method="post" action="{{action}}" enctype="multipart/form-data" data-console-id="{{console._id}}" data-add-action="{{action}}">
                 <div class="row g-4">
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="name" class="form-label">Nombre</label>
@@ -120,11 +120,9 @@
                         <select id="pegi" name="pegi" class="form-select rounded-pill" required>
                             <option value="" selected disabled>Seleccionar PEGI</option>
                             <optgroup label="PEGI Ratings">
-                                <option value="3">PEGI 3</option>
-                                    <option value="7">PEGI 7</option>
-                                    <option value="12">PEGI 12</option>
-                                    <option value="16">PEGI 16</option>
-                                    <option value="18">PEGI 18</option>
+                                {{#pegiOptions}}
+                                    <option value="{{value}}" {{#selected}}selected{{/selected}}>PEGI {{value}}</option>
+                                {{/pegiOptions}}
                             </optgroup>
                         </select>
                     </div>
@@ -147,9 +145,10 @@
                         <label for="description" class="form-label">Descripción</label>
                         <textarea id="description" name="description" class="form-control rounded-4" rows="3"  placeholder="Descripción del juego" required></textarea>
                     </div>
-                    <div class="col-12 text-center">
-                        <button class="btn btn-outline-dark" type="submit">Agregar Juego</button>
-                    </div>
+                    <div class="col-12 d-flex justify-content-center gap-5">
+                        <a class="btn btn-outline-dark" id="form-cancel" href="{{cancelUrl}}">Cancelar</a>
+                        <button class="btn btn-outline-dark" id="form-submit" type="submit">{{submitText}}</button>
+                    
                 </div>
             </form>
         </div>
@@ -161,6 +160,6 @@
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+        <script src="/js/consolePage.js"></script>
     </body>
 </html>

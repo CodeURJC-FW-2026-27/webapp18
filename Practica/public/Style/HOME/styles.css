@@ -10839,3 +10839,25 @@ textarea.form-control-lg {
   border-color: #212529;
   color: #fff;
 }
+
+/* Spinner de carga */
+#loading {
+    text-align: center;
+    padding: 20px;
+}
+
+.spinner {
+    width: 35px;
+    height: 35px;
+    border: 4px solid #ccc;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+    margin: auto;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}

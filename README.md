@@ -74,6 +74,53 @@ Once a console is selected, users will be able to **view the video games that be
 The main objective of **Game4Life** is to provide a **simple and intuitive platform** where users can **discover, browse and purchase video games based on their preferred console or characteristics**.
 
 ---
+## **Practice 1**
+Página de inicio 
+
+<img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/14640b67-a887-4168-848b-6d3803d77f17" />
+
+Página de añadido de elemento 
+
+<img width="1902" height="906" alt="nuevaconsola" src="https://github.com/user-attachments/assets/7d3ab7ae-f688-4802-8e6a-bda729a4eff1" />
+
+Página de detalle
+
+<img width="1901" height="906" alt="videojuego" src="https://github.com/user-attachments/assets/db825012-ad42-4619-8289-16bb03f792fc" />
+
+---
+
+## **Principales commits y parte de trabajo**
+**Victor Álvarez**
+
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/7e3aff3dbc28d2f6a5b11178b90d652ae42a432a)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1f9f4634fcdd1cb2563c88b1fa804dac769859ff)
+[Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/d1f7bbf8133ae77ff0e397c1bbb873e1880c674b)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/de76729973310132d97ad7db34d65a322f698b52)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/e48e7d18146180e42056d23043db8cee919746d2)
+
+My commits in this part of the proyect are centered in the creation of the form for the creation of a new element in the detail page, algo I did some changes in the buttons of the main page and the header.
+
+**Sergio Lopez**
+
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/b97a0ad9a032504ac932be7c160e379b5225dc4e)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/4b5ca68f75e9b9dd225335cd192a677a5bf34ed8)
+[Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1d615d2eae58297504f4ec3a114e7e138e957078)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/b5ee39f7f9e6ef09514666ef99ccf08994071370)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/a327fcddc185661d9ef6ecc193a5835569b541ab)
+
+My main commits are centered in the creation of the details in the detail page and the creation of the header with filter.
+
+**Oriol Mendez**
+
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/d13e6fce5e849f5d38cff24800b2bf8ae645aaf8)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/3aca6ae65780613b14c641a5ead71b8cc53efe6b)
+[Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/d13e6fce5e849f5d38cff24800b2bf8ae645aaf8)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/4bcf0197160aa5d841b594dd85e13a309998afa6)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/94846d5e938deb868e6d6961c2d835c2bd24098a)
+
+My main commits are centered in the creation of elements with images and details in the main page and the detail page, also the creation of the form for the creation of new consoles.
+
+---
 ## **Principales commits y parte de trabajo**
 
 **Victor Álvarez**
@@ -100,4 +147,8 @@ There are many changes that were interdependent, which is why I’ve made them a
 [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/3ce89f550864d8856b595d1957e84ea567bb5667) 
 My main commits are centered mainly in the visual part like the pages and the images, also adding the search bar and filter by brand, I also added the data.json with the database example and the images and changes in the delete button from the videogames page.
 
+**Emiliano Sanz**
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/pull/45)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/pull/52)
+  My commits are centered in adaptation changes such as the database mongo db, body-parser deps and the file gitignore. There is also the implemetation of edit function of the main element.
 
