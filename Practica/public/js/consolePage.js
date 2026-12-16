@@ -52,4 +52,23 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     setAddMode();
   });
+
+  document.querySelectorAll(".delete-game-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("¿Seguro que quieres eliminar este videojuego?")) return;
+
+      const gameId = btn.dataset.gameId;
+      const response = await fetch(`/console/${consoleId}/game/${gameId}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        alert("No se pudo eliminar el videojuego.");
+        return;
+      }
+
+      const data = await response.json();
+      document.getElementById(`game-${data.deletedId}`).remove();
+    });
+  });
 });
