@@ -136,7 +136,6 @@ function buildPages(page, totalPages, search, category) {
 router.get("/", async (req, res) => {
   const search = readText(req.query.search);
   const category = readText(req.query.category);
-  
 
   const totalConsoles = await Consoles.countConsoles(search, category);
   const totalPages = Math.max(1, Math.ceil(totalConsoles / PAGE_SIZE));
@@ -160,13 +159,13 @@ router.get("/", async (req, res) => {
 });
 
 router.get("/more", async (req, res) => {
-  const from = Number(req.query.from) || 0;            // cambio: || 0 por si llega vacío
+  const from = Number(req.query.from) || 0; // cambio: || 0 por si llega vacío
   const search = readText(req.query.search);
   const category = readText(req.query.category);
 
   const page = Math.floor(from / PAGE_SIZE) + 1;
 
-  const total = await Consoles.countConsoles(search, category);   // NUEVO
+  const total = await Consoles.countConsoles(search, category); // NUEVO
 
   const consoles = await Consoles.getConsolesPage(
     page,
@@ -184,7 +183,7 @@ router.get("/more", async (req, res) => {
     Consoles: consoles,
   });
 
-  res.set("X-Has-More", from + PAGE_SIZE < total ? "true" : "false");   // NUEVO
+  res.set("X-Has-More", from + PAGE_SIZE < total ? "true" : "false"); // NUEVO
   res.type("html").send(html);
 });
 
@@ -245,11 +244,11 @@ router.post(
 
       await Consoles.updateConsole(req.params.id, data);
 
-      res.json({ 
-        valid: true, 
-        message: "Consola actualizada correctamente", 
-        url: "/getconsole/" + req.params.id });
-
+      res.json({
+        valid: true,
+        message: "Consola actualizada correctamente",
+        url: "/getconsole/" + req.params.id,
+      });
     } else {
       let message = "";
       if (!validName) {
@@ -270,9 +269,10 @@ router.post(
       }
 
       await removeUploadedFiles(req.files);
-     res.json({
-       valid: false,
-        message: message });
+      res.json({
+        valid: false,
+        message: message,
+      });
     }
   },
 );
@@ -292,7 +292,6 @@ router.post(
       description.length > 10 && description.length < 800;
 
     if (validName && validDescription && firstMayus && !req.invalidImage) {
-
       const console = consoleFromBody(req.body);
       const imagePreview =
         req.files && req.files.imagepreview && req.files.imagepreview[0];
@@ -307,11 +306,11 @@ router.post(
 
       const id = await Consoles.addConsole(console);
 
-     res.json({ 
-      valid: true,
-      message: "Consola añadida correctamente",
-      url: "/getconsole/" + id });
-
+      res.json({
+        valid: true,
+        message: "Consola añadida correctamente",
+        url: "/getconsole/" + id,
+      });
     } else {
       let message = "";
       if (!validName) {
@@ -332,9 +331,10 @@ router.post(
       }
 
       await removeUploadedFiles(req.files);
-     res.json({ 
-       valid: false,
-       message: message });
+      res.json({
+        valid: false,
+        message: message,
+      });
     }
   },
 );
@@ -482,19 +482,15 @@ router.post(
   },
 );
 
-router.get("/console/:id/game/:gameId/delete", async (req, res) => {
+router.delete("/console/:id/game/:gameId", async (req, res) => {
   await Games.deleteGame(req.params.gameId);
 
-  res.render("MessagePage", {
-    message: "Videojuego eliminado correctamente",
-    button: "Volver a consola",
-    ref: "/getconsole/" + req.params.id,
-  });
+  res.json({ deletedId: req.params.gameId });
 });
 
 router.get("/console/check-name", async (req, res) => {
   const name = readText(req.query.name);
-  const id = req.query.id || undefined;   
+  const id = req.query.id || undefined;
 
   const available = await Consoles.validName(name, id);
   res.json({ available });
