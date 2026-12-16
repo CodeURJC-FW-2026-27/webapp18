@@ -7,6 +7,8 @@ const imageMainInput = document.getElementById("imagenmain");
 const priceInput = document.getElementById("precio");
 const rateInput = document.getElementById("valoracion");
 const descriptionInput = document.getElementById("descripcion");
+const saveButton = document.getElementById("save-button");
+const saveButtonHtml = saveButton.innerHTML;
 
 const consoleId = form.dataset.id || "";
 
@@ -131,28 +133,25 @@ async function validateName() {
     return true;
 }
 
-function revalidateIfInvalid(input, validate) {
-    input.addEventListener("change", function () {
-        if (input.classList.contains("is-invalid")) {
-            validate();
-        }
+function clearErrorOnEdit(input, errorId, eventName) {
+    input.addEventListener(eventName, function () {
+        clearError(input, errorId);
     });
 }
 
+clearErrorOnEdit(brandInput, "error-brand", "change");
+clearErrorOnEdit(yearInput, "error-year", "input");
+clearErrorOnEdit(priceInput, "error-price", "input");
+clearErrorOnEdit(rateInput, "error-rate", "input");
+clearErrorOnEdit(descriptionInput, "error-description", "input");
+clearErrorOnEdit(imagePreviewInput, "error-imagepreview", "change");
+clearErrorOnEdit(imageMainInput, "error-imagemain", "change");
 nameInput.addEventListener("input", validateName);
-
-revalidateIfInvalid(brandInput, validateBrand);
-revalidateIfInvalid(yearInput, validateYear);
-revalidateIfInvalid(priceInput, validatePrice);
-revalidateIfInvalid(rateInput, validateRate);
-revalidateIfInvalid(descriptionInput, validateDescription);
-revalidateIfInvalid(imagePreviewInput, validateImagePreview);
-revalidateIfInvalid(imageMainInput, validateImageMain);
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const nameOk = await validateName();
+   const nameOk = await validateName();
     const brandOk = validateBrand();
     const yearOk = validateYear();
     const previewOk = validateImagePreview();
@@ -162,7 +161,29 @@ form.addEventListener("submit", async function (event) {
     const descriptionOk = validateDescription();
 
     if (nameOk && brandOk && yearOk && previewOk && mainOk && priceOk && rateOk && descriptionOk) {
-        form.submit();
+        saveButton.disabled = true;
+        saveButton.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Guardando...';
+
+        let result;
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+            });
+            result = await response.json();
+        } catch (error) {
+            result = { valid: false, message: "No se ha podido conectar con el servidor." };
+        }
+
+        saveButton.disabled = false;
+        saveButton.innerHTML = saveButtonHtml;
+
+        if (result.valid) {
+            window.location = result.url;
+        } else {
+            alert("Error: " + result.message);
+        }
     } else {
         const firstError = document.getElementsByClassName("is-invalid")[0];
         firstError.focus();
