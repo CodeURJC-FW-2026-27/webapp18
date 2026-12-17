@@ -193,16 +193,6 @@ form.addEventListener("change", function (event) {
     }
 });
 
-form.addEventListener("click", function (event) {
-    if (event.target.id === "remove-preview-image") {
-        removeImage(
-            imagePreviewInput, document.getElementById("preview-image"),event.target);
-    }
-    if (event.target.id === "remove-main-image") {
-        removeImage(imageMainInput, document.getElementById("main-image"),event.target);
-    }
-});
-
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
