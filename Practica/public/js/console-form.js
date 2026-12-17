@@ -5,6 +5,8 @@ const yearInput = document.getElementById("anio");
 const imagePreviewInput = document.getElementById("imagenpreview");
 const imageMainInput = document.getElementById("imagenmain");
 const imagePreviewImg = document.getElementById("preview-image");
+const deleteImagePreviewInput = document.getElementById("deleteImagePreview");
+const deleteImageMainInput = document.getElementById("deleteImageMain");
 const imageMainImg = document.getElementById("main-image");
 const priceInput = document.getElementById("precio");
 const rateInput = document.getElementById("valoracion");
@@ -85,10 +87,10 @@ function validateDescription() {
     clearError(descriptionInput, "error-description");
     return true;
 }
-function validateImage(input, errorId) {
+function validateImage(input, deleteInput, errorId) {
     const file = input.files[0];
 
-    if (file === undefined && input.required) {
+    if (file === undefined && (input.required || deleteInput.value === "true")) {
         showError(input, errorId, "La imagen es obligatoria.");
         return false;
     }
@@ -100,9 +102,14 @@ function validateImage(input, errorId) {
     return true;
 }
 
-function previewImage(input, imgElement,removeBtn) {
+function previewImage(input, imgElement, deleteInput, removeBtn) {
     const file = input.files[0];
     if (file) {
+
+        if (deleteInput) {
+            deleteInput.value = "false";
+        }
+
         const reader = new FileReader();
         reader.onload = function (e) {
             imgElement.src = e.target.result;
@@ -112,24 +119,29 @@ function previewImage(input, imgElement,removeBtn) {
         reader.readAsDataURL(file);
     } else {
         imgElement.style.display = "none";
+        
         if (removeBtn) removeBtn.style.display = "none";
+        if (deleteInput) deleteInput.value = "false";
     }}
 
-function removeImage(input, imgElement, removeBtn,) {
+function removeImage(input, imgElement, deleteInput, removeBtn) {
     input.value = "";
     imgElement.src = "";
     imgElement.style.display = "none";
     if (removeBtn) removeBtn.style.display = "none";
+
+    if (deleteInput)
+        deleteInput.value = "true";
     
 }
 
 
 function validateImagePreview() {
-    return validateImage(imagePreviewInput, "error-imagepreview");
+    return validateImage(imagePreviewInput, deleteImagePreviewInput, "error-imagepreview");
 }
 
 function validateImageMain() {
-    return validateImage(imageMainInput, "error-imagemain");
+    return validateImage(imageMainInput, deleteImageMainInput, "error-imagemain");
 }
 
 async function validateName() {
@@ -182,13 +194,15 @@ form.addEventListener("change", function (event) {
     if (event.target === imagePreviewInput) {
         previewImage(
         imagePreviewInput,
-        document.getElementById("preview-image"),
+        imagePreviewImg,
+        deleteImagePreviewInput,
         document.getElementById("remove-preview-image"));
     }
     if (event.target === imageMainInput) {
         previewImage(
             imageMainInput,
-            document.getElementById("main-image"),
+            imageMainImg,
+            deleteImageMainInput,
             document.getElementById("remove-main-image"));
     }
 });
