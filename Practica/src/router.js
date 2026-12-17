@@ -424,25 +424,6 @@ router.get("/console/:id/game/:gameId/data", async (req, res) => {
   });
 });
 
-router.get("/console/:id/game/:gameId/edit", async (req, res) => {
-  const game = await Games.getGame(req.params.gameId);
-  if (!game) {
-    res.redirect(`/getconsole/${req.params.id}`);
-    return;
-  }
-
-  res.render("gameForm", {
-    game: game,
-    releaseDate: game.ReleaseDate.toISOString().slice(0, 10),
-    pegiOptions: VALID_PEGI.map((p) => ({
-      value: p,
-      selected: p === game.pegi,
-    })),
-    action: `/console/${req.params.id}/game/${game._id}/edit`,
-    cancelUrl: `/getconsole/${req.params.id}`,
-    submitText: "Guardar cambios",
-  });
-});
 
 router.post(
   "/console/:id/game/:gameId/edit",
