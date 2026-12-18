@@ -11,9 +11,10 @@ async function removeImage(image) {
     }
 }
 
-export async function addGame(consoleId,game) {
-    game.consoleId = new ObjectId(consoleId);
-    await games.insertOne(game);
+export async function addGame(consoleId, game) {
+  game.consoleId = new ObjectId(consoleId);
+  const result = await games.insertOne(game);
+  return result.insertedId;
 }
 
 export async function updateGame(id, data) {

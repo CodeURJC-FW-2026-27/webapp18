@@ -246,9 +246,16 @@ form.addEventListener("submit", async function (event) {
             showErrorModal(errorMessage);
         }
     } else {
-        const firstError = document.getElementsByClassName("is-invalid")[0];
-         if (firstError) {
-            firstError.focus();
-         }
+        const errorMessages = Array.from(
+            document.querySelectorAll(".invalid-feedback")
+        )
+            .map((feedback) => feedback.textContent.trim())
+            .filter((message) => message !== "");
+
+        showErrorModal(
+            errorMessages.length > 0
+                ? errorMessages.join("\n")
+                : "Revisa los datos antes de guardar la consola."
+        );
     }
 });

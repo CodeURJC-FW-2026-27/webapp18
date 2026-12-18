@@ -67,29 +67,60 @@ function gameFromBody(body, file) {
 }
 
 function validateGame(game) {
-  const errors = [];
-  if (!game.name || !/^[\p{Lu}\d]/u.test(game.name)) {
-    errors.push(
-      "Nombre inválido. Es obligatorio y debe empezar por mayúscula o número.",
-    );
+  const errors = {};
+
+  if (!game.name) {
+    errors.name = "El nombre es obligatorio.";
+  } else if (!/^[\p{Lu}\d]/u.test(game.name)) {
+    errors.name = "Debe empezar por una mayúscula o un número.";
   }
-  if (isNaN(game.price) || game.price < 0) {
-    errors.push("Precio inválido. Debe ser un número mayor o igual que 0.");
+
+  if (!Number.isFinite(game.price) || game.price < 0) {
+    errors.price = "Introduce un precio válido, mayor o igual que 0.";
   }
-  if (isNaN(game.ReleaseDate.getTime())) {
-    errors.push("Fecha de salida inválida.");
+
+  const minDate = new Date("1972-09-15T00:00:00Z");
+  if (
+    Number.isNaN(game.ReleaseDate.getTime()) ||
+    game.ReleaseDate < minDate
+  ) {
+    errors.date = "Introduce una fecha válida a partir del 15/09/1972.";
   }
+
   if (!VALID_PEGI.includes(game.pegi)) {
-    errors.push("PEGI inválido.");
+    errors.pegi = "Selecciona un PEGI válido.";
   }
-  if (!game.developer || !game.genre) {
-    errors.push("Desarrollador y género son obligatorios.");
+
+  if (!game.developer) {
+    errors.developer = "El desarrollador es obligatorio.";
   }
+
+  if (!game.genre) {
+    errors.genre = "El género es obligatorio.";
+  }
+
   if (game.description.length < 10 || game.description.length > 800) {
-    errors.push("Descripción inválida. Debe tener entre 10 y 800 caracteres.");
+    errors.description = "La descripción debe tener entre 10 y 800 caracteres.";
   }
+
   return errors;
 }
+
+
+function gameForClient(game, id) {
+  return {
+    _id: String(id),
+    name: game.name,
+    price: game.price,
+    date: game.ReleaseDate.toISOString().slice(0, 10),
+    pegi: game.pegi,
+    developer: game.developer,
+    genre: game.genre,
+    image: game.image,
+    description: game.description,
+  };
+}
+
 
 async function removeUploadedFiles(files = {}) {
   const uploadedFiles = Object.values(files).flat();
@@ -379,30 +410,30 @@ router.post(
     const errors = validateGame(game);
 
     if (req.invalidImage) {
-      errors.push("La imagen debe ser JPG, JPEG o PNG.");
+      errors.image = "La imagen debe ser JPG, JPEG o PNG.";
     } else if (!game.image) {
-      errors.push("La imagen es obligatoria.");
+      errors.image = "La imagen es obligatoria.";
     }
 
-    if (errors.length > 0) {
+    if (Object.keys(errors).length > 0) {
       if (req.file) {
         await unlink(req.file.path).catch(() => {});
       }
 
       await removeUploadedFiles(req.files);
-      res.render("MessagePage", {
-        message: errors.join("\n"),
-        button: "Volver a crear juego",
-        ref: "/getconsole/" + req.params.id,
+
+      return res.status(400).json({
+        valid: false,
+        errors,
       });
-      return;
     }
 
-    await Games.addGame(req.params.id, game);
-    res.render("MessagePage", {
-      message: "Videojuego añadido correctamente",
-      button: "Ver videojuego",
-      ref: "/getconsole/" + req.params.id,
+    const id = await Games.addGame(req.params.id, game);
+
+    res.status(201).json({
+      valid: true,
+      message: "Videojuego añadido correctamente.",
+      game: gameForClient(game, id),
     });
   },
 );
@@ -429,36 +460,49 @@ router.post(
   "/console/:id/game/:gameId/edit",
   upload.single("image"),
   async (req, res) => {
+    const oldGame = await Games.getGame(req.params.gameId);
+
+    if (!oldGame) {
+      if (req.file) {
+        await unlink(req.file.path).catch(() => {});
+      }
+
+      return res.status(404).json({
+        valid: false,
+        message: "No se encontró el videojuego.",
+      });
+    }
+
     const game = gameFromBody(req.body, req.file);
     const errors = validateGame(game);
 
     if (req.invalidImage) {
-      errors.push("La imagen debe ser JPG, JPEG o PNG.");
+      errors.image = "La imagen debe ser JPG, JPEG o PNG.";
     }
 
-    if (errors.length > 0) {
+    if (Object.keys(errors).length > 0) {
       if (req.file) {
         await unlink(req.file.path).catch(() => {});
       }
+
       await removeUploadedFiles(req.files);
-      res.render("MessagePage", {
-        message: errors.join("\n"),
-        button: "Volver a editar",
-        ref:
-          "/console/" + req.params.id + "/game/" + req.params.gameId + "/edit",
+
+      return res.status(400).json({
+        valid: false,
+        errors,
       });
-      return;
     }
 
     if (!game.image) {
-      delete game.image;
+      game.image = oldGame.image;
     }
 
     await Games.updateGame(req.params.gameId, game);
-    res.render("MessagePage", {
-      message: "Videojuego actualizado correctamente",
-      button: "Ver videojuego",
-      ref: "/getconsole/" + req.params.id,
+
+    res.json({
+      valid: true,
+      message: "Videojuego actualizado correctamente.",
+      game: gameForClient(game, oldGame._id),
     });
   },
 );
