@@ -59,7 +59,7 @@
         <!-- Section-->
         <section class="py-0">
             <div class="container px-4 px-lg-5 mt-5">
-                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+                <div id="games-list" class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     {{#games}}
                     <div class="col mb-5" id="game-{{_id}}">
                         <div class="card h-100">
@@ -101,19 +101,22 @@
     <div class="container-fluid px-4 px-lg-5">
         <div class="card shadow rounded-4 p-4 p-md-5">
             <h2 class="text-center mb-4" id="form-title">{{submitText}}</h2>
-            <form class="form-game" id="game-form" method="post" action="{{action}}" enctype="multipart/form-data" data-console-id="{{console._id}}" data-add-action="{{action}}">
+            <form class="form-game" id="game-form" method="post" action="{{action}}" enctype="multipart/form-data" data-console-id="{{console._id}}" data-add-action="{{action}}" novalidate>
                 <div class="row g-4">
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="name" class="form-label">Nombre</label>
                         <input type="text" id="name" name="name" class="form-control rounded-pill" placeholder="Nombre del juego" required>
+                        <div class="invalid-feedback" id="error-name"></div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="price" class="form-label">Precio (€)</label>
                         <input type="number" id="price" name="price" class="form-control rounded-pill" placeholder="Precio" min="0" step="0.01" required>
+                        <div class="invalid-feedback" id="error-price"></div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="date" class="form-label">Fecha de Salida</label>
                         <input type="date" id="date" name="date" name="date" class="form-control rounded-pill" min="1972-09-15" required>
+                        <div class="invalid-feedback" id="error-date"></div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="pegi" class="form-label">PEGI</label>
@@ -125,10 +128,12 @@
                                 {{/pegiOptions}}
                             </optgroup>
                         </select>
+                        <div class="invalid-feedback" id="error-pegi"></div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="developer" class="form-label">Desarrollador</label>
                         <input type="text" id="developer" name="developer" class="form-control rounded-pill" placeholder="Nombre del desarrollador" required>
+                        <div class="invalid-feedback" id="error-developer"></div>
                     </div>
                     
                     
@@ -136,14 +141,17 @@
                     <div class="col-12 col-md-6 col-lg-4">
                         <label for="genre" class="form-label">Genero</label>
                         <input type="text" id="genre" name="genre" class="form-control rounded-pill" placeholder="Género del juego" required>
+                        <div class="invalid-feedback" id="error-genre"></div>
                     </div>
                     <div class="col-12 col-md-4">
                         <label for="image" class="form-label">Imagen</label>
                         <input type="file" id="image" name="image" class="form-control rounded-pill" accept=".jpg,.jpeg,.png" required>
+                        <div class="invalid-feedback" id="error-image"></div>
                     </div>
                     <div class="col-12 col-md-8">
                         <label for="description" class="form-label">Descripción</label>
                         <textarea id="description" name="description" class="form-control rounded-4" rows="3"  placeholder="Descripción del juego" required></textarea>
+                        <div class="invalid-feedback" id="error-description"></div>
                     </div>
                     <div class="col-12 d-flex justify-content-center gap-5">
                         <a class="btn btn-outline-dark" id="form-cancel" href="{{cancelUrl}}">Cancelar</a>
@@ -154,6 +162,29 @@
         </div>
     </div>
 </section>
+<div class="modal fade" id="game-error-modal" tabindex="-1"
+     aria-labelledby="game-error-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="game-error-modal-title">
+                    Error al guardar
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Cerrar">
+                </button>
+            </div>
+            <div class="modal-body" id="game-error-modal-body"
+                 style="white-space: pre-line"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-dark"
+                        data-bs-dismiss="modal">
+                    Corregir
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
         <!-- Footer-->
        {{>partials/footer}}
