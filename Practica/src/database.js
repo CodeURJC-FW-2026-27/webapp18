@@ -82,13 +82,17 @@ export async function updateConsole(id, data) {
 }
 
 export async function validName(name, id) {
+  const filter = { name: name };
+
   if (id) {
-    const existingConsole = await consoles.findOne({ name: name, _id: { $ne: new ObjectId(id) } });
-    return !existingConsole;
-  } else {
-    const existingConsole = await consoles.findOne({ name: name });
-    return !existingConsole;
+    filter._id = { $ne: new ObjectId(id) };
   }
+
+  const existingConsole = await consoles.findOne(filter, {
+    collation: { locale: "es", strength: 2 },
+  });
+
+  return !existingConsole;
 }
 
 
