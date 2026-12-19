@@ -300,18 +300,19 @@ function setAddMode() {
     return column;
   }
 
-  [
-    [nameInput, "input", validateName],
-    [priceInput, "input", validatePrice],
-    [dateInput, "input", validateDate],
-    [pegiInput, "change", validatePegi],
-    [developerInput, "input", validateDeveloper],
-    [genreInput, "input", validateGenre],
-    [imageInput, "change", validateImage],
-    [descriptionInput, "input", validateDescription],
-  ].forEach(([input, eventName, validator]) => {
-    input.addEventListener(eventName, validator);
+   [
+    [priceInput, "input"],
+    [dateInput, "input"],
+    [pegiInput, "change"],
+    [developerInput, "input"],
+    [genreInput, "input"],
+    [imageInput, "change"],
+    [descriptionInput, "input"],
+  ].forEach(([input, eventName]) => {
+    input.addEventListener(eventName, () => setFieldError(input, ""));
   });
+
+  nameInput.addEventListener("input", validateName);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -332,7 +333,9 @@ function setAddMode() {
   }
 
     const isAdding = form.getAttribute("action") === addAction;
+    const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Guardando...';
 
     try {
       const response = await fetch(form.action, {
@@ -365,8 +368,11 @@ function setAddMode() {
       console.error("Error al guardar el videojuego:", error);
       showErrorModal("No se pudo conectar con el servidor.");
     } finally {
-      submitBtn.disabled = false;
+  submitBtn.disabled = false;
+  if (submitBtn.innerHTML.includes("spinner-border")) {
+    submitBtn.textContent = originalText;
     }
+   }
   });
 
   cancelBtn.addEventListener("click", (event) => {

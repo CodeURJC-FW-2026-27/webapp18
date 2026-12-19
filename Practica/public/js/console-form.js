@@ -56,7 +56,7 @@ function validatePrice() {
         return false;
     }
     if (price < 0 || price > 1000000) {
-        showError(priceInput, "error-price", "El precio debe estar entre 0 y 1.000.000.");
+        showError(priceInput, "error-price", "Introduce un precio válido, mayor o igual que 0.");
         return false;
     }
     clearError(priceInput, "error-price");
