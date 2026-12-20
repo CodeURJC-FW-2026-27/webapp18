@@ -72,7 +72,7 @@ function validateGame(game) {
   if (!game.name) {
     errors.name = "El nombre es obligatorio.";
   } else if (!/^[\p{Lu}\d]/u.test(game.name)) {
-    errors.name = "Debe empezar por una mayúscula o un número.";
+    errors.name = "Debe empezar por una mayúscula o número.";
   }
 
   if (!Number.isFinite(game.price) || game.price < 0) {
@@ -101,6 +101,19 @@ function validateGame(game) {
 
   if (game.description.length < 10 || game.description.length > 800) {
     errors.description = "La descripción debe tener entre 10 y 800 caracteres.";
+  }
+
+  return errors;
+}
+
+async function validateGameWithName(consoleId, game, gameId) {
+  const errors = validateGame(game);
+
+  if (!errors.name) {
+    const available = await Games.isGameNameAvailable(consoleId, game.name, gameId);
+    if (!available) {
+      errors.name = "Ya existe un videojuego con ese nombre en esta consola.";
+    }
   }
 
   return errors;
@@ -152,18 +165,6 @@ function buildCategories(activeCategory) {
   }));
 }
 
-function buildPages(page, totalPages, search, category) {
-  const pages = [];
-  for (let i = 1; i <= totalPages; i++) {
-    pages.push({
-      number: i,
-      current: i === page,
-      url: buildHomeUrl(i, search, category),
-    });
-  }
-  return pages;
-}
-
 router.get("/", async (req, res) => {
   const search = readText(req.query.search);
   const category = readText(req.query.category);
@@ -179,24 +180,19 @@ router.get("/", async (req, res) => {
     total: totalConsoles,
     categories: buildCategories(category),
     allActive: category === "",
-    pages: buildPages(page, totalPages, search, category),
-    hasPrevious: page > 1,
-    previousUrl: buildHomeUrl(page - 1, search, category),
-    hasNext: page < totalPages,
-    nextUrl: buildHomeUrl(page + 1, search, category),
     page: page,
     category: category,
   });
 });
 
 router.get("/more", async (req, res) => {
-  const from = Number(req.query.from) || 0; // cambio: || 0 por si llega vacío
+  const from = Number(req.query.from) || 0; 
   const search = readText(req.query.search);
   const category = readText(req.query.category);
 
   const page = Math.floor(from / PAGE_SIZE) + 1;
 
-  const total = await Consoles.countConsoles(search, category); // NUEVO
+  const total = await Consoles.countConsoles(search, category);
 
   const consoles = await Consoles.getConsolesPage(
     page,
@@ -214,7 +210,7 @@ router.get("/more", async (req, res) => {
     Consoles: consoles,
   });
 
-  res.set("X-Has-More", from + PAGE_SIZE < total ? "true" : "false"); // NUEVO
+  res.set("X-Has-More", from + PAGE_SIZE < total ? "true" : "false"); 
   res.type("html").send(html);
 });
 
@@ -370,12 +366,6 @@ router.post(
   },
 );
 
-router.get("/delete_console/:id", async (req, res) => {
-  await Consoles.deleteConsole(req.params.id);
-  await Games.deleteAllGames(req.params.id);
-  res.render("MessagePage", { message: "Consola eliminada correctamente" });
-});
-
 router.get("/getconsole/:id", async (req, res) => {
   res.render("consolePage/consolePage", {
     console: await Consoles.getConsole(req.params.id),
@@ -390,24 +380,13 @@ router.get("/getconsole/:id", async (req, res) => {
   });
 });
 
-router.get("/console/:id/game/new", (req, res) => {
-  res.render("gameForm", {
-    action: `/console/${req.params.id}/game/new`,
-    cancelUrl: `/getconsole/${req.params.id}`,
-    submitText: "Añadir videojuego",
-    pegiOptions: VALID_PEGI.map((p) => ({
-      value: p,
-      selected: false,
-    })),
-  });
-});
 
 router.post(
   "/console/:id/game/new",
   upload.single("image"),
   async (req, res) => {
     const game = gameFromBody(req.body, req.file);
-    const errors = validateGame(game);
+    const errors = await validateGameWithName(req.params.id, game);
 
     if (req.invalidImage) {
       errors.image = "La imagen debe ser JPG, JPEG o PNG.";
@@ -419,8 +398,6 @@ router.post(
       if (req.file) {
         await unlink(req.file.path).catch(() => {});
       }
-
-      await removeUploadedFiles(req.files);
 
       return res.status(400).json({
         valid: false,
@@ -474,7 +451,7 @@ router.post(
     }
 
     const game = gameFromBody(req.body, req.file);
-    const errors = validateGame(game);
+    const errors = await validateGameWithName(req.params.id, game, req.params.gameId);
 
     if (req.invalidImage) {
       errors.image = "La imagen debe ser JPG, JPEG o PNG.";
@@ -484,8 +461,6 @@ router.post(
       if (req.file) {
         await unlink(req.file.path).catch(() => {});
       }
-
-      await removeUploadedFiles(req.files);
 
       return res.status(400).json({
         valid: false,
@@ -518,5 +493,22 @@ router.get("/console/check-name", async (req, res) => {
   const id = req.query.id || undefined;
 
   const available = await Consoles.validName(name, id);
+  res.json({ available });
+});
+
+router.delete("/console/:id", async (req, res) => {
+  try {
+    await Consoles.deleteConsole(req.params.id);
+    await Games.deleteAllGames(req.params.id);
+    res.json({ valid: true, url: "/" });
+  } catch (error) {
+    res.status(500).json({ valid: false, message: "No se ha podido eliminar la consola." });
+  }
+});
+router.get("/console/:id/game/check-name", async (req, res) => {
+  const name = readText(req.query.name);
+  const gameId = req.query.gameId || undefined;
+
+  const available = await Games.isGameNameAvailable(req.params.id, name, gameId);
   res.json({ available });
 });

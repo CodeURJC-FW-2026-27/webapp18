@@ -1,4 +1,4 @@
-import { addGame, deleteGame, deleteAllGames, getGames, getGame } from './adminconsole.js';
+import { addGame} from './adminconsole.js';
 import { MongoClient, ObjectId } from 'mongodb';
 import { readFile } from 'node:fs/promises';
 import { unlink } from 'node:fs/promises';
@@ -89,7 +89,7 @@ export async function validName(name, id) {
   }
 
   const existingConsole = await consoles.findOne(filter, {
-    collation: { locale: "es", strength: 2 },
+    collation: { locale: "es", strength: 1 },
   });
 
   return !existingConsole;

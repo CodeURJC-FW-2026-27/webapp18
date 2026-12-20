@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const consoleId = form.dataset.consoleId;
   const addAction = form.dataset.addAction;
+  const DUPLICATE_NAME_MESSAGE =
+  "Ya existe un videojuego con ese nombre en esta consola.";
+
+  let editingGameId = null;
+  let takenName = "";
+  let nameCheckId = 0;
 
   const nameInput = document.getElementById("name");
   const priceInput = document.getElementById("price");
@@ -24,19 +30,83 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById(`error-${input.id}`).textContent = message;
   }
 
-  function validateName() {
-    const name = nameInput.value.trim();
-    let message = "";
-
-    if (!name) {
-      message = "El nombre es obligatorio.";
-    } else if (!/^[\p{Lu}\d]/u.test(name)) {
-      message = "El nombre debe empezar por una mayúscula o un número.";
-    }
-
-    setFieldError(nameInput, message);
-    return message === "";
+  async function isGameNameAvailable(name) {
+  const params = new URLSearchParams({ name });
+  if (editingGameId) {
+    params.set("gameId", editingGameId);
   }
+
+  try {
+    const response = await fetch(
+      `/console/${consoleId}/game/check-name?${params}`
+    );
+    if (!response.ok) return true;
+
+    const result = await response.json();
+    return result.available;
+  } catch (error) {
+    return true;
+  }
+}
+
+async function validateName() {
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    setFieldError(nameInput, "El nombre es obligatorio.");
+    return false;
+  }
+  if (!/^[\p{Lu}\d]/u.test(name)) {
+    setFieldError(nameInput, "El nombre debe empezar por una mayúscula o un número.");
+    return false;
+  }
+
+  const available = await isGameNameAvailable(name);
+
+  if (name !== nameInput.value.trim()) return available;
+
+  if (!available) {
+    setFieldError(nameInput, "Ya existe un videojuego con ese nombre en esta consola.");
+    return false;
+  }
+
+  setFieldError(nameInput, "");
+  return true;
+}
+
+function resetNameCheck() {
+  nameCheckId++;
+  takenName = "";
+}
+
+async function checkNameAvailability() {
+  const name = nameInput.value.trim();
+  const requestId = ++nameCheckId;
+  const params = new URLSearchParams({ name });
+
+  if (editingGameId) {
+    params.set("gameId", editingGameId);
+  }
+
+  try {
+    const response = await fetch(
+      `/console/${consoleId}/game/check-name?${params}`
+    );
+    if (!response.ok) return;
+
+    const { available } = await response.json();
+
+  
+    if (requestId !== nameCheckId || name !== nameInput.value.trim()) return;
+
+    if (!available) {
+      takenName = name;
+      setFieldError(nameInput, DUPLICATE_NAME_MESSAGE);
+    }
+  } catch (error) {
+    console.error("Could not check the game name:", error);
+  }
+}
 
   function validatePrice() {
     const price = Number(priceInput.value);
@@ -120,9 +190,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return message === "";
   }
 
-  function validateForm() {
+ async function validateForm() {
     const results = [
-      validateName(),
+await validateName(),
       validatePrice(),
       validateDate(),
       validatePegi(),
@@ -178,6 +248,7 @@ function showServerErrors(errors, message) {
 }
 
 function setAddMode() {
+  editingGameId = null;
   form.reset();
   form.setAttribute("action", addAction);
   title.textContent = "Añadir videojuego";
@@ -192,12 +263,13 @@ function setAddMode() {
         `/console/${consoleId}/game/${gameId}/data`
       );
 
-      if (!response.ok) {
-        alert("No se pudieron mostrar los datos del juego.");
+       if (!response.ok) {
+        showErrorModal("No se pudieron mostrar los datos del juego.");
         return;
       }
 
       const game = await response.json();
+      editingGameId = gameId;
 
       nameInput.value = game.name;
       priceInput.value = game.price;
@@ -219,7 +291,7 @@ function setAddMode() {
       form.scrollIntoView({ behavior: "smooth" });
     } catch (error) {
       console.error("Error al cargar el videojuego:", error);
-      alert("No se pudieron mostrar los datos del juego.");
+      showErrorModal("No se pudieron mostrar los datos del juego.");
     }
   }
 
@@ -312,12 +384,12 @@ function setAddMode() {
     input.addEventListener(eventName, () => setFieldError(input, ""));
   });
 
-  nameInput.addEventListener("input", validateName);
+ nameInput.addEventListener("input", validateName);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (!validateForm()) {
+   if (!(await validateForm())) {
       const messages = Array.from(
         form.querySelectorAll(".invalid-feedback")
       )
@@ -379,12 +451,6 @@ function setAddMode() {
     event.preventDefault();
     setAddMode();
   });
- 
-  let gameToDelete = null;
-
-  const deleteModalElement = document.getElementById("delete-game-modal");
-  const deleteModal = bootstrap.Modal.getOrCreateInstance(deleteModalElement);
-  const confirmDeleteButton = document.getElementById("confirm-delete-game");
 
   gamesList.addEventListener("click", async (event) => {
     if (!(event.target instanceof Element)) return;
@@ -397,22 +463,14 @@ function setAddMode() {
       return;
     }
 
-    const deleteButton = event.target.closest(".delete-game-btn");
+     const deleteButton = event.target.closest(".delete-game-btn");
     if (!deleteButton) return;
 
-    gameToDelete = deleteButton.dataset.gameId;
-    deleteModal.show();
-  });
-
-  deleteModalElement.addEventListener("hidden.bs.modal", () => {
-    gameToDelete = null;
-  });
-
-  confirmDeleteButton.addEventListener("click", async () => {
-    if (!gameToDelete) return;
-
-    const gameId = gameToDelete;
-    confirmDeleteButton.disabled = true;
+    const gameId = deleteButton.dataset.gameId;
+    const buttonHtml = deleteButton.innerHTML;
+    deleteButton.disabled = true;
+    deleteButton.innerHTML =
+      '<span class="spinner-border spinner-border-sm"></span> Eliminando...';
 
     try {
       const response = await fetch(
@@ -421,25 +479,64 @@ function setAddMode() {
       );
 
       if (!response.ok) {
-        deleteModal.hide();
         showErrorModal("No se pudo eliminar el videojuego.");
         return;
       }
 
       const result = await response.json();
       document.getElementById(`game-${result.deletedId}`)?.remove();
-
-      deleteModal.hide();
-
     } catch (error) {
       console.error("Error al eliminar el videojuego:", error);
-      deleteModal.hide();
       showErrorModal("No se pudo conectar con el servidor.");
-
     } finally {
-      confirmDeleteButton.disabled = false;
+      deleteButton.disabled = false;
+      deleteButton.innerHTML = buttonHtml;
     }
   });
 
+    const deleteConsoleButton = document.getElementById("delete-console-btn");
+  const deleteConsoleModal = document.getElementById("delete-console-modal");
+  const confirmDeleteConsoleButton = document.getElementById("confirm-delete-console");
+  const cancelDeleteConsoleButton = document.getElementById("cancel-delete-console");
+  let deleteConsoleError = "";
+
+  deleteConsoleButton.addEventListener("click", () => {
+    bootstrap.Modal.getOrCreateInstance(deleteConsoleModal).show();
+  });
+
+  deleteConsoleModal.addEventListener("hidden.bs.modal", () => {
+    if (deleteConsoleError !== "") {
+      showErrorModal(deleteConsoleError);
+      deleteConsoleError = "";
+    }
+  });
+
+  confirmDeleteConsoleButton.addEventListener("click", async () => {
+    const buttonHtml = confirmDeleteConsoleButton.innerHTML;
+    confirmDeleteConsoleButton.disabled = true;
+    cancelDeleteConsoleButton.disabled = true;
+    confirmDeleteConsoleButton.innerHTML =
+      '<span class="spinner-border spinner-border-sm"></span> Eliminando...';
+
+    let result;
+
+    try {
+      const response = await fetch(`/console/${consoleId}`, { method: "DELETE" });
+      result = await response.json();
+    } catch (error) {
+      result = { valid: false, message: "No se pudo conectar con el servidor." };
+    }
+
+    if (result.valid) {
+      window.location = result.url;
+      return;
+    }
+
+    confirmDeleteConsoleButton.disabled = false;
+    cancelDeleteConsoleButton.disabled = false;
+    confirmDeleteConsoleButton.innerHTML = buttonHtml;
+    deleteConsoleError = result.message;
+    bootstrap.Modal.getInstance(deleteConsoleModal).hide();
+  });
 
 });
