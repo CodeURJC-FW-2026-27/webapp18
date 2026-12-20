@@ -379,11 +379,18 @@ function setAddMode() {
     event.preventDefault();
     setAddMode();
   });
+ 
+  let gameToDelete = null;
+
+  const deleteModalElement = document.getElementById("delete-game-modal");
+  const deleteModal = bootstrap.Modal.getOrCreateInstance(deleteModalElement);
+  const confirmDeleteButton = document.getElementById("confirm-delete-game");
 
   gamesList.addEventListener("click", async (event) => {
     if (!(event.target instanceof Element)) return;
 
     const editButton = event.target.closest(".edit-game-btn");
+
     if (editButton) {
       event.preventDefault();
       await loadGame(editButton.dataset.gameId);
@@ -393,9 +400,19 @@ function setAddMode() {
     const deleteButton = event.target.closest(".delete-game-btn");
     if (!deleteButton) return;
 
-    if (!confirm("¿Seguro que quieres eliminar este videojuego?")) return;
+    gameToDelete = deleteButton.dataset.gameId;
+    deleteModal.show();
+  });
 
-    const gameId = deleteButton.dataset.gameId;
+  deleteModalElement.addEventListener("hidden.bs.modal", () => {
+    gameToDelete = null;
+  });
+
+  confirmDeleteButton.addEventListener("click", async () => {
+    if (!gameToDelete) return;
+
+    const gameId = gameToDelete;
+    confirmDeleteButton.disabled = true;
 
     try {
       const response = await fetch(
@@ -404,15 +421,25 @@ function setAddMode() {
       );
 
       if (!response.ok) {
-        alert("No se pudo eliminar el videojuego.");
+        deleteModal.hide();
+        showErrorModal("No se pudo eliminar el videojuego.");
         return;
       }
 
       const result = await response.json();
       document.getElementById(`game-${result.deletedId}`)?.remove();
+
+      deleteModal.hide();
+
     } catch (error) {
       console.error("Error al eliminar el videojuego:", error);
-      alert("No se pudo conectar con el servidor.");
+      deleteModal.hide();
+      showErrorModal("No se pudo conectar con el servidor.");
+
+    } finally {
+      confirmDeleteButton.disabled = false;
     }
   });
+
+
 });
