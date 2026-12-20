@@ -38,3 +38,8 @@
             object-fit: contain;
             margin: 15px auto;
         }
+        #drop-preview,
+        #drop-main {
+            border: 2px dashed #adb5bd;
+            cursor: pointer;
+        }

@@ -255,13 +255,16 @@ router.post(
     const firstMayus = /^\p{Lu}/u.test(name);
     const validDescription =
       description.length > 10 && description.length < 800;
-
-    if (validName && validDescription && firstMayus && !req.invalidImage) {
-      const data = consoleFromBody(req.body);
-      const imagePreview =
+    const imagePreview =
         req.files && req.files.imagepreview && req.files.imagepreview[0];
-      const imageMain =
+    const imageMain =
         req.files && req.files.imagemain && req.files.imagemain[0];
+    const previewRemovedWithoutNew = req.body.deleteImagePreview === "true" && !imagePreview;
+    const mainRemovedWithoutNew = req.body.deleteImageMain === "true" && !imageMain;
+
+    if (validName && validDescription && firstMayus && !req.invalidImage && !previewRemovedWithoutNew && !mainRemovedWithoutNew) {
+      const data = consoleFromBody(req.body);
+
       if (imagePreview) {
         data.imagepreview = "/uploads/" + imagePreview.filename;
       }
@@ -293,6 +296,12 @@ router.post(
       }
       if (req.invalidImage) {
         message = message + "La imagen debe ser JPG, JPEG o PNG.\n";
+      }
+      if (previewRemovedWithoutNew) {
+        message = message + "Has quitado la imagen de la consola. Debes seleccionar otra.\n";
+      }
+      if (mainRemovedWithoutNew) {
+        message = message + "Has quitado la imagen de fondo. Debes seleccionar otra.\n";
       }
 
       await removeUploadedFiles(req.files);

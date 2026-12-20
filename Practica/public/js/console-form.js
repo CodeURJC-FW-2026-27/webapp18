@@ -208,6 +208,53 @@ form.addEventListener("change", function (event) {
 });
 
 
+function setupDropZone(zone, input, imgElement, deleteInput, removeBtn) {
+
+    zone.addEventListener("dragover", function (event) {
+        event.preventDefault();
+        zone.classList.add("bg-secondary", "bg-opacity-25");
+    });
+
+    zone.addEventListener("dragleave", function () {
+        zone.classList.remove("bg-secondary", "bg-opacity-25");
+    });
+
+    zone.addEventListener("drop", function (event) {
+        event.preventDefault();
+        zone.classList.remove("bg-secondary", "bg-opacity-25");
+
+        input.files = event.dataTransfer.files;
+
+        previewImage(input, imgElement, deleteInput, removeBtn);
+    });
+}
+
+setupDropZone(
+    document.getElementById("drop-preview"),
+    imagePreviewInput,
+    imagePreviewImg,
+    deleteImagePreviewInput,
+    document.getElementById("remove-preview-image")
+);
+
+setupDropZone(
+    document.getElementById("drop-main"),
+    imageMainInput,
+    imageMainImg,
+    deleteImageMainInput,
+    document.getElementById("remove-main-image")
+);
+
+window.addEventListener("dragover", function (event) {
+    event.preventDefault();
+});
+
+window.addEventListener("drop", function (event) {
+    event.preventDefault();
+});
+
+
+
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
