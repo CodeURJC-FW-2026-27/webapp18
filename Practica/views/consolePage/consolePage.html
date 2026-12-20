@@ -49,7 +49,7 @@
                             <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="/console/{{console._id}}/edit">Editar</a></div>
                         </div>
                         <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                            <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="/delete_console/{{console._id}}">Eliminar</a></div>
+                            <div class="text-center"><button type="button" class="btn btn-outline-dark mt-auto" id="delete-console-btn">Eliminar</button></div>
                         </div>
                     </div>
                 </div>
@@ -169,7 +169,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="game-error-modal-title">
-                    Error al guardar
+                    Error
                 </h5>
                 <button type="button" class="btn-close"
                         data-bs-dismiss="modal" aria-label="Cerrar">
@@ -180,30 +180,31 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-dark"
                         data-bs-dismiss="modal">
-                    Corregir
+                    Cerrar
                 </button>
             </div>
         </div>
     </div>
 </div>
-<!-- Modal de confirmación de eliminación -->
-<div class="modal fade" id="delete-game-modal" tabindex="-1"
-     aria-labelledby="delete-game-modal-title" aria-hidden="true">
+ <div class="modal fade" id="delete-console-modal" tabindex="-1"
+     aria-labelledby="delete-console-modal-title" aria-hidden="true"
+     data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="delete-game-modal-title">
+                <h5 class="modal-title" id="delete-console-modal-title">
                     Confirmar eliminación
                 </h5>
-                <button type="button" class="btn-close"
-                        data-bs-dismiss="modal" aria-label="Cerrar">
-                </button>
             </div>
             <div class="modal-body">
-                ¿Seguro que quieres eliminar este videojuego?
+                ¿Seguro que quieres eliminar esta consola? También se eliminarán todos sus videojuegos.
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-dark" id="confirm-delete-game">
+                <button type="button" class="btn btn-outline-dark"
+                        id="cancel-delete-console" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-dark" id="confirm-delete-console">
                     Eliminar
                 </button>
             </div>

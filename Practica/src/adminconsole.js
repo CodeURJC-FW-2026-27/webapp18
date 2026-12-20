@@ -47,4 +47,17 @@ export async function getGame(id) {
     return await games.findOne({_id: new ObjectId(id)});
 }   
 
+export async function isGameNameAvailable(consoleId, name, gameId) {
+  const filter = { consoleId: new ObjectId(consoleId), name: name };
+
+  if (gameId) {
+    filter._id = { $ne: new ObjectId(gameId) };
+  }
+
+  const existingGame = await games.findOne(filter, {
+    collation: { locale: "es", strength: 2 },
+  });
+
+  return !existingGame;
+}
 
