@@ -78,7 +78,16 @@ export async function countConsoles(search, category) {
 }
 
 export async function updateConsole(id, data) {
+  const existingConsole = await consoles.findOne({ _id: new ObjectId(id) });
+  if (!existingConsole) return;
+
   await consoles.updateOne({ _id: new ObjectId(id) }, { $set: data });
+  for (const field of ["imagepreview", "imagemain"]) {
+    const oldImage = existingConsole[field];
+    if (data[field] && oldImage?.startsWith("/uploads/")) {
+      await unlink("." + oldImage).catch(() => {});
+    }
+  }
 }
 
 export async function validName(name, id) {
