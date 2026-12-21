@@ -89,7 +89,7 @@ Página de detalle
 
 ---
 
-## **Principales commits y parte de trabajo**
+## **Main Commits and Work Report**
 **Victor Álvarez**
 
 [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/7e3aff3dbc28d2f6a5b11178b90d652ae42a432a)
@@ -121,7 +121,7 @@ My main commits are centered in the creation of the details in the detail page a
 My main commits are centered in the creation of elements with images and details in the main page and the detail page, also the creation of the form for the creation of new consoles.
 
 ---
-## **Principales commits y parte de trabajo**
+## **Main Commits and Work Report**
 
 **Victor Álvarez**
 This commit [Merge pull request de paso](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/a3ade8b246e8eb9c2ca93982ca774fb8c0797615) is my main commit and contains a large number of changes, including the creation of new header and footer files, modifications to the router, the creation of a new file for editing video games, and the creation and modification of the message file.Most of the changes in this commit are related to the secondary entity, implementing the functionality to create, edit, and delete video games.
@@ -151,4 +151,16 @@ My main commits are centered mainly in the visual part like the pages and the im
 [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/pull/45)
 [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/pull/52)
   My commits are centered in adaptation changes such as the database mongo db, body-parser deps and the file gitignore. There is also the implemetation of edit function of the main element.
+
+  ---
+## **Main Commits and Work Report**
+
+**Victor Álvarez**
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/b56b711a3be97531dd3490c399f12fbaf4af3fda)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/a2f4ff368cf5be781388c3cc8b1fa4204b434788)
+[Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/cbd8c12ad55a9c42a80c79412fe83789c03cf863)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/c3e07f54008bc3e49303dcc4c7fc019524a93a84)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/77277d002defecfd2b70728811e537cad1f6fea0)
+
+All my changes are focused on the console form, mainly related to images: previewing them, deleting images, and editing consoles so their images can be changed and removed from the server.
 
