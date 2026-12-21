@@ -89,7 +89,7 @@ Página de detalle
 
 ---
 
-## **Main Commits and Work Report**
+## **Main Commits and Work Report PRAC 1**
 **Victor Álvarez**
 
 [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/7e3aff3dbc28d2f6a5b11178b90d652ae42a432a)
@@ -121,7 +121,7 @@ My main commits are centered in the creation of the details in the detail page a
 My main commits are centered in the creation of elements with images and details in the main page and the detail page, also the creation of the form for the creation of new consoles.
 
 ---
-## **Main Commits and Work Report**
+## **Main Commits and Work Report PRAC 2**
 
 **Victor Álvarez**
 This commit [Merge pull request de paso](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/a3ade8b246e8eb9c2ca93982ca774fb8c0797615) is my main commit and contains a large number of changes, including the creation of new header and footer files, modifications to the router, the creation of a new file for editing video games, and the creation and modification of the message file.Most of the changes in this commit are related to the secondary entity, implementing the functionality to create, edit, and delete video games.
@@ -153,7 +153,7 @@ My main commits are centered mainly in the visual part like the pages and the im
   My commits are centered in adaptation changes such as the database mongo db, body-parser deps and the file gitignore. There is also the implemetation of edit function of the main element.
 
   ---
-## **Main Commits and Work Report**
+## **Main Commits and Work Report PRAC 3**
 
 **Victor Álvarez**
 [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/b56b711a3be97531dd3490c399f12fbaf4af3fda)
