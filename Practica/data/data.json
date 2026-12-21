@@ -1103,6 +1103,139 @@
           "description": "Paper Mario es un videojuego de rol desarrollado por Intelligent Systems. Forma parte del catálogo disponible para Nintendo 64."
         }
       ]
+    },
+    {
+  "name": "PlayStation 2",
+  "name": "PlayStation 2",
+  "brand": "Sony",
+  "year": 2000,
+  "price": 299.99,
+  "rate": 4.7,
+  "description": "La PlayStation 2 es la consola de sexta generación de Sony, lanzada en el año 2000 y la más vendida de la historia, con más de 150 millones de unidades. Fue una de las primeras en reproducir películas en DVD y era retrocompatible con los juegos de la PlayStation original, lo que ayudó a que su catálogo creciera enormemente.",
+  "imagepreview": "/style/images/playstation-2-preview.png",
+  "imagemain": "/style/images/playstation-2-main.png",
+  "games": [
+    {
+      "name": "God of War",
+      "price": 29.99,
+      "ReleaseDate": "2005-03-22",
+      "pegi": 18,
+      "developer": "Santa Monica Studio",
+      "genre": "Acción / Aventura",
+      "image": "/style/images/god-of-war1-game.png",
+      "description": "Kratos, un guerrero espartano atormentado por sus pecados, busca el perdón de los dioses del Olimpo. Combina combates espectaculares con las Espadas del Caos, puzles y una ambientación inspirada en la mitología griega."
     }
   ]
+},
+{
+  "name": "Xbox Original",
+  "brand": "Xbox",
+  "year": 2001,
+  "price": 299.99,
+  "rate": 4.4,
+  "description": "La Xbox original es la primera consola de sobremesa de Microsoft, lanzada en noviembre de 2001. Destacó por incluir de serie un disco duro, un puerto Ethernet y un procesador de la familia Pentium III, algo poco habitual en la época. Con Xbox Live, estrenado en 2002, popularizó el juego en línea en consola, y su catálogo incluyó la saga Halo.",
+  "imagepreview": "/style/images/xbox-original-preview.png",
+  "imagemain": "/style/images/xbox-original-main.png",
+  "games": [
+    {
+      "name": "Halo: Combat Evolved",
+      "price": 29.99,
+      "ReleaseDate": "2001-11-15",
+      "pegi": 16,
+      "developer": "Bungie",
+      "genre": "Disparos en primera persona",
+      "image": "/style/images/halo-combat-evolved-game.png",
+      "description": "El Jefe Maestro, un súper soldado, lucha contra el Covenant en un anillo espacial llamado Halo. Su campaña, su sistema de escudos y su multijugador local convirtieron al juego en el gran título de lanzamiento de la consola."
+    }
+  ]
+},
+{
+  "name": "Nintendo GameCube",
+  "brand": "Nintendo",
+  "year": 2001,
+  "price": 199.99,
+  "rate": 4.3,
+  "description": "La Nintendo GameCube es la consola de sobremesa de sexta generación de Nintendo, lanzada en 2001. Destaca por su diseño compacto en forma de cubo con asa de transporte y por usar discos ópticos miniDVD de 8 cm. Su mando, con el stick C amarillo y botones grandes, es muy recordado, y su catálogo incluye sagas como Zelda, Mario, Metroid y Smash Bros.",
+  "imagepreview": "/style/images/nintendo-gamecube-preview.png",
+  "imagemain": "/style/images/nintendo-gamecube-main.png",
+  "games": [
+    {
+      "name": "The Legend of Zelda: The Wind Waker",
+      "price": 49.99,
+      "ReleaseDate": "2002-12-13",
+      "pegi": 12,
+      "developer": "Nintendo EAD",
+      "genre": "Aventura / Acción",
+      "image": "/style/images/zelda-wind-waker-game.png",
+      "description": "Link navega por un mar infinito a bordo de un barco parlante para rescatar a su hermana y enfrentarse a Ganondorf. Destaca por su estilo visual cel-shading, que lo hace parecer un dibujo animado, y por la exploración de islas."
+    }
+  ]
+},
+{
+  "name": "Sega Mega Drive",
+  "brand": "Otros",
+  "year": 1988,
+  "price": 149.99,
+  "rate": 4.5,
+  "description": "La Sega Mega Drive es una consola de 16 bits lanzada por Sega en 1988 en Japón y conocida como Genesis en Estados Unidos. Fue la gran rival de la Super Nintendo en la era de los 16 bits, con un procesador Motorola 68000 y un catálogo de juegos rápidos y de acción. Su mascota, Sonic, se convirtió en un icono de la época.",
+  "imagepreview": "/style/images/sega-mega-drive-preview.png",
+  "imagemain": "/style/images/sega-mega-drive-main.png",
+  "games": [
+    {
+      "name": "Sonic the Hedgehog",
+      "price": 19.99,
+      "ReleaseDate": "1991-06-23",
+      "pegi": 3,
+      "developer": "Sonic Team",
+      "genre": "Plataformas",
+      "image": "/style/images/sonic-the-hedgehog-game.png",
+      "description": "El erizo más veloz recorre zonas llenas de loops y rampas para frenar los planes del doctor Robotnik, que ha convertido a los animales en robots. Su velocidad y su música lo convirtieron en un clásico de los 16 bits."
+    }
+  ]
+},
+{
+  "name": "Sega Dreamcast",
+  "brand": "Otros",
+  "year": 1998,
+  "price": 199.99,
+  "rate": 4.4,
+  "description": "La Sega Dreamcast fue la última consola de sobremesa de Sega, lanzada en 1998 en Japón. Fue pionera en incluir módem integrado para jugar en línea y usaba el formato GD-ROM. Pese a su gran catálogo y su potencia gráfica, dejó de fabricarse en 2001, convirtiéndose en una consola de culto.",
+  "imagepreview": "/style/images/sega-dreamcast-preview.png",
+  "imagemain": "/style/images/sega-dreamcast-main.png",
+  "games": [
+    {
+      "name": "Sonic Adventure",
+      "price": 29.99,
+      "ReleaseDate": "1998-12-23",
+      "pegi": 3,
+      "developer": "Sonic Team",
+      "genre": "Plataformas / Aventura",
+      "image": "/style/images/sonic-adventure-game.png",
+      "description": "Primera aventura de Sonic en 3D, con seis personajes jugables cuyas historias se cruzan. Combina fases de velocidad, exploración y cuidado de Chao en un mundo vistoso que mostró la potencia de Dreamcast."
+    }
+  ]
+},
+{
+  "name": "PlayStation Vita",
+  "brand": "Sony",
+  "year": 2011,
+  "price": 249.99,
+  "rate": 4.3,
+  "description": "La PlayStation Vita es la consola portátil de Sony que sucedió a la PSP, lanzada en 2011. Incorpora una pantalla OLED táctil de 5 pulgadas, panel táctil trasero, dos sticks analógicos y cámaras delantera y trasera, lo que la hacía muy potente para ser portátil. Permitía además jugar de forma remota a juegos de PS4.",
+  "imagepreview": "/style/images/playstation-vita-preview.png",
+  "imagemain": "/style/images/playstation-vita-main.png",
+  "games": [
+    {
+      "name": "Uncharted: Golden Abyss",
+      "price": 39.99,
+      "ReleaseDate": "2012-02-15",
+      "pegi": 16,
+      "developer": "Bend Studio",
+      "genre": "Acción / Aventura",
+      "image": "/style/images/uncharted-golden-abyss-game.png",
+      "description": "Nathan Drake se embarca en una aventura para desentrañar un misterio de la época colonial en Centroamérica. Aprovecha los controles de PS Vita, como la pantalla táctil y el panel trasero, para trepar, apuntar y resolver puzles."
+    }
+  ]
+}
+]
 }
