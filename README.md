@@ -121,6 +121,85 @@ My main commits are centered in the creation of the details in the detail page a
 My main commits are centered in the creation of elements with images and details in the main page and the detail page, also the creation of the form for the creation of new consoles.
 
 ---
+# Práctica 2
+
+## Cómo ejecutar el proyecto
+
+### Antes de empezar
+
+Necesitas tener instalado:
+
+- **Git**, para descargar el código.
+- **Node.js** (versión 20 o superior), que incluye `npm`.
+- **MongoDB Community Server** (versión 6 o superior).
+- **MongoDB Compass** (opcional), para ver los datos.
+
+### 1. Descargar el proyecto
+
+```bash
+git clone https://github.com/CodeURJC-FW-2026-27/webapp18.git
+cd webapp18
+```
+
+### 2. Preparar la base de datos
+
+La aplicación necesita que el servidor de MongoDB esté en marcha antes de arrancar.
+
+- **Windows** (PowerShell como administrador): `net start MongoDB`
+
+Para comprobar la conexión, abre MongoDB Compass y conéctate a:
+
+```
+mongodb://localhost:27017
+```
+
+### 3. Instalar las dependencias
+
+```bash
+npm install
+```
+
+### 4. Arrancar la aplicación
+
+```bash
+npm start
+```
+
+Cuando esté en marcha, entra en http://localhost:3000.
+
+---
+## Descripción de ficheros
+
+### `src/` (servidor)
+
+- `src/app.js`: punto de entrada; configura Express, las vistas y los recursos estáticos.
+- `src/router.js`: define las rutas y procesa las peticiones y los formularios.
+- `src/database.js`: gestiona en MongoDB las consolas (colección `Consoles`): permite añadirlas, consultarlas, editarlas y borrarlas, buscarlas por nombre, filtrarlas por marca, paginarlas y comprobar que no se repita un nombre.
+- `src/adminconsole.js`:gestiona en MongoDB los juegos de cada consola (colección `Games`): permite añadirlos, consultarlos, editarlos y borrarlos (uno o todos los de una consola), elimina las imágenes subidas que dejan de usarse y comprueba que no se repita un nombre dentro de la misma consola.
+
+### `views/` (páginas HTML)
+
+- `views/HOME/HOME.html`: página principal con el listado de consolas.
+- `views/consolePage/consolePage.html`: detalle de una consola.
+- `views/consoleForm/consoleForm.html`: formulario para crear y editar consolas.
+- `views/MessagePage.html`: avisos de éxito y de error.
+- `views/partials/`: fragmentos de HTML reutilizados en varias páginas.
+
+### `public/style/` (recursos estáticos)
+
+- `HOME/styles.css`: estilos de la página principal.
+- `consolePage/styles.css`: estilos de la página de detalle.
+- `consoleForm/styles.css`: estilos del formulario.
+- `images/`: imágenes de la interfaz.
+- `favicon.ico`: icono de la pestaña del navegador.
+
+### Otros
+
+- `data/data.json`: consolas de ejemplo y sus juegos, que se cargan cuando la base de datos no tiene consolas.
+- `uploads/`: imágenes subidas por la aplicación.
+- `package.json`: dependencias y scripts del proyecto.
+- `package-lock.json`: versiones exactas de las dependencias instaladas.
+
 ## **Main Commits and Work Report Prac 2**
 
 **Victor Álvarez**
