@@ -120,6 +120,14 @@ My main commits are centered in the creation of the details in the detail page a
 
 My main commits are centered in the creation of elements with images and details in the main page and the detail page, also the creation of the form for the creation of new consoles.
 
+**Emiliano Sánchez**
+
+- [Xbox Series X detail page](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/ca014969b5c12936708a2ccc72491fb523f37dad)
+- [Game covers for the Xbox page](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/e4d9bf3e33a77a154f79b15ae956aca59993976e)
+- [Navigation links between pages and cover image](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/79817c48499b4eb9be2ddc1ccf09d7686b7ac43d)
+
+I created the Xbox Series X detail page with its games, and connected it with the main page and the PlayStation 5 page.
+
 ---
 # Práctica 2
 
@@ -226,10 +234,15 @@ There are many changes that were interdependent, which is why I’ve made them a
 [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/3ce89f550864d8856b595d1957e84ea567bb5667) 
 My main commits are centered mainly in the visual part like the pages and the images, also adding the search bar and filter by brand, I also added the data.json with the database example and the images and changes in the delete button from the videogames page.
 
-**Emiliano Sanz**
-[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/pull/45)
-[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/pull/52)
-  My commits are centered in adaptation changes such as the database mongo db, body-parser deps and the file gitignore. There is also the implemetation of edit function of the main element.
+**Emiliano Sánchez**
+
+- [Edit console functionality](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/96a08d9b9d8442b29e7296a4fa941247c10122c9)
+
+My main work was the complete edit flow of the main entity (console), all in this commit:
+
+- The routes that show the edit form and save the changes, and the `updateConsole` function that updates the console in MongoDB.
+- The static "new console" page turned into a single Mustache form, reused for creating and editing, that is filled with the current values of the console.
+- The "Editar" button of the detail page connected to that form.
 
   ---
 # Práctica 3
@@ -349,3 +362,12 @@ Mi main commits are focused in the creation of the validation of the console for
 
 The three commits were made to fix some of the last part errors such us the search bar, and to improve some visuals. The other two were made to show messages without recharging page, to do the games form verifications and changes all with ajax, and to delete or improve some obsolete code after all the changes.
 
+**Emiliano Sánchez**
+
+- [JSON endpoint with the data of a game](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/ec744c465145ddaa3d9b753c8e333a1b3d050e9a)
+- [Edit and create games in the same form with AJAX](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/5681ca903758db4387cebbe0155660bd213d987d)
+- [DELETE endpoint for games](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/8ba0c396c21141a4d88eea659efa77df41159bca)
+- [Delete a game without reloading the page](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/611a2fb1cfb5c54f8a097bd185d75bdafa916aeb)
+- [Fix the brand selection and the crash when editing a console that does not exist](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1ad119b2051a11b0fc65eabf93160662826ac20c)
+
+My work was centered on managing the games from the detail page with AJAX, on both the server and the browser. I created the endpoint that returns a game as JSON and the code that loads it into the form, so games are edited in the same form used to create them, without opening a separate edit page. I also changed the deletion of games to a `DELETE` request that removes the card without reloading.
