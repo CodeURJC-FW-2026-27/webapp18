@@ -164,3 +164,12 @@ My main commits are centered mainly in the visual part like the pages and the im
 
 All my changes are focused on the console form, mainly related to images: previewing them, deleting images, and editing consoles so their images can be changed and removed from the server.
 
+**Oriol Mendez**
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/bc6b63129f88698183148cf38c6219398e8a7d1a)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/778cd437db103c0a3f3036b3316645ac19f03c26)
+[Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/51b91a5b51088efc0d82c669b21fedfc4b40fa76)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/4231bad9a659a5e7b40d36a649cd378183e7a7dd)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/bf8c96a137c097b28ff4f947be175798fc5dcadb) 
+
+Mi main commits are focused in the creation of the validation of the console form, creating the spinner and the infinite scroll and participate in the creation of the modal texts in case of error.
+
