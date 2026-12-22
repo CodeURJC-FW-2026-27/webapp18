@@ -127,7 +127,7 @@ My main commits are centered in the creation of elements with images and details
 [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/79817c48499b4eb9be2ddc1ccf09d7686b7ac43d)
 [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/0229a57d0b536bb9894a2d9e5fdae1520d9a431f)
 
-I created the Xbox Series X detail page with its games, and connected it with the main page and the PlayStation 5 page. I also updated the members in the README.
+My commits include that I created the Xbox Series X detail page with its games, and connected it with the main page and the PlayStation 5 page.
 
 ---
 # Práctica 2
