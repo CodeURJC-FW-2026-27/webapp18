@@ -340,3 +340,12 @@ All my changes are focused on the console form, mainly related to images: previe
 
 Mi main commits are focused in the creation of the validation of the console form, creating the spinner and the infinite scroll and participate in the creation of the modal texts in case of error.
 
+**Sérgio López**
+[Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1b55eb057b89c6e96f010cb44805670b585a7ef2)
+[Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/0292fb9aaf979ea6087c2f0280c5bcc7fa7b754c)
+[Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/7fc2cb694f368f46b7712e1a7ad6503663d9eb11)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/d9e012f71a8323fd6480d62f54b2d6b8b66bd4cd)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/7f4005dd8e28e43d54fa01049ab3f175b7aaf16d) 
+
+The three commits were made to fix some of the last part errors such us the search bar, and to improve some visuals. The other two were made to show messages without recharging page, to do the games form verifications and changes all with ajax, and to delete or improve some obsolete code after all the changes.
+
