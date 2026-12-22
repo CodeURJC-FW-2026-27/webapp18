@@ -242,7 +242,7 @@ My main commits are centered mainly in the visual part like the pages and the im
 [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1ad119b2051a11b0fc65eabf93160662826ac20c)
 [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/f6c78050b3aeb6a5ae855909397923a16d674935)
 
-My main commits are centered in the complete edit function of the main element (console): the routes that show the form and save the changes, the function that updates the console in MongoDB, and the change of the static new console page into a single form that is reused for creating and editing. I also merged that function with the work of my teammates, solving the conflicts in the database file, and added the MongoDB dependency to the project. After the delivery I fixed the brand selection and a crash in the edit form, and the paths of the views so the app works on Linux.
+My main commits are centered in the complete edit function of the main element (console): the routes that show the form and save the changes, the function that updates the console in MongoDB, and the change of the static new console page into a single form that is reused for creating and editing. After the delivery I fixed the brand selection and a crash in the edit form, and the paths of the views so the app works on Linux.
 
   ---
 # Práctica 3
