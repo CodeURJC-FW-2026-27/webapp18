@@ -125,8 +125,9 @@ My main commits are centered in the creation of elements with images and details
 [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/ca014969b5c12936708a2ccc72491fb523f37dad)
 [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/e4d9bf3e33a77a154f79b15ae956aca59993976e)
 [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/79817c48499b4eb9be2ddc1ccf09d7686b7ac43d)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/0229a57d0b536bb9894a2d9e5fdae1520d9a431f)
 
-I created the Xbox Series X detail page with its games, and connected it with the main page and the PlayStation 5 page.
+I created the Xbox Series X detail page with its games, and connected it with the main page and the PlayStation 5 page. I also updated the members in the README.
 
 ---
 # Práctica 2
@@ -238,8 +239,10 @@ My main commits are centered mainly in the visual part like the pages and the im
 [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/96a08d9b9d8442b29e7296a4fa941247c10122c9)
 [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/05062a11950ea1f882f9e5edf70a635a67793640)
 [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/cbea4d8363f21370de7716a17921ce661ef5334d)
+[Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1ad119b2051a11b0fc65eabf93160662826ac20c)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/f6c78050b3aeb6a5ae855909397923a16d674935)
 
-My main commits are centered in the complete edit function of the main element (console): the routes that show the form and save the changes, the function that updates the console in MongoDB, and the change of the static new console page into a single form that is reused for creating and editing. I also merged that function with the work of my teammates, solving the conflicts in the database file, and added the MongoDB dependency to the project.
+My main commits are centered in the complete edit function of the main element (console): the routes that show the form and save the changes, the function that updates the console in MongoDB, and the change of the static new console page into a single form that is reused for creating and editing. I also merged that function with the work of my teammates, solving the conflicts in the database file, and added the MongoDB dependency to the project. After the delivery I fixed the brand selection and a crash in the edit form, and the paths of the views so the app works on Linux.
 
   ---
 # Práctica 3
@@ -364,6 +367,6 @@ The three commits were made to fix some of the last part errors such us the sear
 [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/5681ca903758db4387cebbe0155660bd213d987d)
 [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/8ba0c396c21141a4d88eea659efa77df41159bca)
 [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/611a2fb1cfb5c54f8a097bd185d75bdafa916aeb)
-[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/1ad119b2051a11b0fc65eabf93160662826ac20c)
+[Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp18/commit/7dc235e2814b320d00492dbe9111f073a3773fde)
 
-My work was centered on managing the games from the detail page with AJAX, on both the server and the browser. I created the endpoint that returns a game as JSON and the code that loads it into the form, so games are edited in the same form used to create them, without opening a separate edit page. I also changed the deletion of games to a `DELETE` request that removes the card without reloading.
+My work was centered on managing the games from the detail page with AJAX, on both the server and the browser. I prepared the game form for AJAX, and created the endpoint that returns a game as JSON and the code that loads it into the form, so games are edited in the same form used to create them, without opening a separate edit page. I also changed the deletion of games to a `DELETE` request that removes the card without reloading.
