@@ -74,7 +74,7 @@ Once a console is selected, users will be able to **view the video games that be
 The main objective of **Game4Life** is to provide a **simple and intuitive platform** where users can **discover, browse and purchase video games based on their preferred console or characteristics**.
 
 ---
-## **Practice 1**
+# Práctica 1
 Página de inicio 
 
 <img width="1896" height="903" alt="principal" src="https://github.com/user-attachments/assets/14640b67-a887-4168-848b-6d3803d77f17" />
@@ -232,6 +232,94 @@ My main commits are centered mainly in the visual part like the pages and the im
   My commits are centered in adaptation changes such as the database mongo db, body-parser deps and the file gitignore. There is also the implemetation of edit function of the main element.
 
   ---
+# Práctica 3
+
+## Cómo ejecutar el proyecto
+
+### Antes de empezar
+
+Necesitas tener instalado:
+
+- **Git**, para descargar el código.
+- **Node.js** (versión 20 o superior), que incluye `npm`.
+- **MongoDB Community Server** (versión 6 o superior).
+- **MongoDB Compass** (opcional), para ver los datos.
+
+### 1. Descargar el proyecto
+
+```bash
+git clone https://github.com/CodeURJC-FW-2026-27/webapp18.git
+cd webapp18
+```
+
+### 2. Preparar la base de datos
+
+La aplicación necesita que el servidor de MongoDB esté en marcha antes de arrancar.
+
+- **Windows** (PowerShell como administrador): `net start MongoDB`
+
+Para comprobar la conexión, abre MongoDB Compass y conéctate a:
+
+```
+mongodb://localhost:27017
+```
+
+### 3. Instalar las dependencias
+
+```bash
+npm install
+```
+
+### 4. Arrancar la aplicación
+
+```bash
+npm start
+```
+
+Cuando esté en marcha, entra en http://localhost:3000.
+
+*No se requiere ningun paso extra.
+ 
+---
+
+ ## Descripción de ficheros
+
+### `src/` (servidor)
+
+- `src/app.js`: punto de entrada; configura Express, las vistas y los recursos estáticos.
+- `src/router.js`: define las rutas y procesa las peticiones y los formularios.
+- `src/database.js`: gestiona en MongoDB las consolas (colección `Consoles`): permite añadirlas, consultarlas, editarlas y borrarlas, buscarlas por nombre, filtrarlas por marca, paginarlas y comprobar que no se repita un nombre. Si no hay ninguna consola al arrancar, carga los datos de ejemplo.
+- `src/adminconsole.js`: gestiona en MongoDB los juegos de cada consola (colección `Games`): permite añadirlos, consultarlos, editarlos y borrarlos, elimina las imágenes que dejan de usarse y comprueba que no se repita un nombre dentro de la misma consola.
+
+### `public/js/` (navegador)
+
+- `public/js/console-form.js`: comportamiento del formulario de consolas, como la validación de los campos y el envío sin recargar la página.
+- `public/js/consolePage.js`: interacciones de la página de detalle, como crear, editar y borrar juegos sin recargarla.
+- `public/js/infinite-scroll.js`: carga más consolas en la página principal al ir bajando.
+
+### `public/` (estilos e imágenes)
+
+- `public/style/HOME/styles.css`: estilos de la página principal.
+- `public/style/consolePage/styles.css`: estilos de la página de detalle.
+- `public/style/consoleForm/styles.css`: estilos del formulario.
+- `public/style/images/`: imágenes de la interfaz.
+- `public/style/favicon.ico`: icono de la pestaña del navegador.
+
+### `views/` (páginas HTML)
+
+- `views/HOME/HOME.html`: página principal con el listado de consolas.
+- `views/consolePage/consolePage.html`: detalle de una consola.
+- `views/consoleForm/consoleForm.html`: formulario para crear y editar consolas.
+- `views/MessagePage.html`: avisos de éxito y de error.
+- `views/partials/`: fragmentos de HTML reutilizados en varias páginas.
+
+### Otros
+
+- `data/data.json`: consolas de ejemplo y sus juegos.
+- `uploads/`: imágenes subidas por la aplicación.
+- `package.json`: dependencias y scripts del proyecto.
+- `package-lock.json`: versiones exactas de las dependencias.
+
 ## **Main Commits and Work Report Prac 3**
 
 **Victor Álvarez**
